@@ -1,0 +1,6 @@
+{
+  "app": {
+    "name": "Mosaic Resume",
+    "description": "A modular, card-based portfolio layout built with Next.js & Tailwind CSS."
+  }
+}
