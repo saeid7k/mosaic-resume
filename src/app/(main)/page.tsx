@@ -1,7 +1,9 @@
+import FlexBox from "@/components/containers/FlexBox";
+
 export default function Page() {
   return (
     <div>
-      <h1>Welcome to the Main Page</h1>
+      <FlexBox justify="center" className="p-10 font-light">Welcome to the Main Page</FlexBox>
     </div>
   );
 }

@@ -1,10 +1,13 @@
+import FlexBox from "../containers/FlexBox";
+import ProfileStack from "../Profile/ProfileStack";
+
 function MainHeader() {
   return (
-    <header className="page-section border-b py-2">
-      <div className="flex justify-between">
-        <div>Avatar</div>
+    <header className="page-section border-b py-3">
+      <FlexBox justify="between">
+        <ProfileStack />
         <div>Actions</div>
-      </div>
+      </FlexBox>
     </header>
   );
 }
