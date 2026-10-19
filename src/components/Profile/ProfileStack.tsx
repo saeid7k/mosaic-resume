@@ -15,7 +15,7 @@ function ProfileStack() {
       </Avatar>
       <FlexBox direction="col" gap={0}>
         <div className="font-mono">{BIO.fullname}</div>
-        <div className="text-xs font-mono text-stone-500">{BIO.title}</div>
+        <div className="text-xs font-mono text-muted">{BIO.title}</div>
       </FlexBox>
     </FlexBox>
   );
