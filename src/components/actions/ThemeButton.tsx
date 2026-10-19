@@ -1,6 +1,6 @@
 'use client';
 
-import { Moon } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import { Button } from "../ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
 import { useTheme } from "next-themes";
@@ -15,12 +15,12 @@ function ThemeButton() {
 
   const iconRender = () => {
     if (theme === "dark") {
-      return <Moon strokeWidth={1.5} />;
+      return <Sun strokeWidth={1.5} />;
     }
     return <Moon strokeWidth={1.5} />;
   };
 
-  const tooltipText = theme === "dark" ? "Dark Mode" : "Light Mode";
+  const tooltipText = theme === "dark" ? "Light Mode" : "Dark Mode";
 
   return (
     <Tooltip>
