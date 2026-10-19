@@ -121,16 +121,23 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
   }
+
   html {
     @apply font-sans;
   }
-}
 
-.page-section {
-  width: 100%;
-  max-width: 1024px;
-  margin: 0 auto;
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  
+  .page-section {
+    width: 100%;
+    max-width: 1024px;
+    margin: 0 auto;
+  }
 }
