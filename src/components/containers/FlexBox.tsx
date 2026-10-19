@@ -6,7 +6,7 @@ type Props = {
   align?: "start" | "center" | "end" | "stretch" | "baseline" | null;
   gap?: number; 
   className?: string;
-  children: React.ReactNode;
+  children?: React.ReactNode;
 }
 
 const directionClasses = {
