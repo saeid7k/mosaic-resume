@@ -24,15 +24,18 @@ function ThemeButton() {
 
   return (
     <Tooltip>
-      <TooltipTrigger delay={1000}>
-        <Button
-          variant={"outline"}
-          size={"icon"}
-          onClick={handleThemeToggle}
-        >
-          {iconRender()}
-        </Button>
-      </TooltipTrigger>
+      <TooltipTrigger
+        delay={1000}
+        render={
+          <Button
+            variant={"outline"}
+            size={"icon"}
+            onClick={handleThemeToggle}
+          >
+            {iconRender()}
+          </Button>
+        }
+      />
       <TooltipContent>{tooltipText}</TooltipContent>
     </Tooltip>
   );
