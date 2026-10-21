@@ -1,0 +1,71 @@
+'use client';
+
+import { cn } from "cn";
+import { ChevronsDownUp, ChevronsUpDown } from "lucide-react";
+import { useState } from "react";
+import { Button } from "../ui/button";
+import { Card, CardAction, CardContent, CardHeader, CardTitle } from "../ui/card";
+import FlexBox from "./FlexBox";
+
+type Props = {
+  title?: React.ReactNode,
+  action?: React.ReactNode,
+  expandable?: boolean,
+  collapsedHeight?: number,
+  children: React.ReactNode
+}
+
+function WidgetCard({
+  title,
+  action,
+  expandable = false,
+  collapsedHeight = 150,
+  children
+}: Props) {
+
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  return (
+    <Card
+      size="sm"
+      className="rounded-md"
+    >
+      <CardHeader
+        className="border-b !pb-1"
+      >
+        <CardTitle
+        >
+          {title}
+        </CardTitle>
+        <CardAction>
+          <FlexBox>
+            {expandable && (
+              <Button
+                variant={"ghost"}
+                size={"icon-xs"}
+                onClick={() => setIsExpanded(!isExpanded)}
+              >
+                {isExpanded ? <ChevronsDownUp /> : <ChevronsUpDown />}
+              </Button>
+            )}
+            <div>{action}</div>
+          </FlexBox>
+        </CardAction>
+      </CardHeader>
+      <CardContent
+        className={cn(
+          "font-light whitespace-pre-wrap",
+          expandable ? 'overflow-auto no-scrollbar' : ''
+        )}
+        style={{
+          maxHeight: expandable && !isExpanded ? `${collapsedHeight}px` : '1000px',
+          transition: 'max-height 0.5s ease'
+        }}
+      >
+        {children}
+      </CardContent>
+    </Card>
+  )
+}
+
+export default WidgetCard;
