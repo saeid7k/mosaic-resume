@@ -1,9 +1,17 @@
-import FlexBox from "@/components/containers/FlexBox";
+import AboutWidget from "@/components/Widgets/AboutWidget";
+
+function StyledCol({ children }: { children: React.ReactNode }) {
+  return <div className="flex flex-col gap-3">{children}</div>;
+}
 
 export default function Page() {
   return (
-    <div>
-      <FlexBox justify="center" className="p-10 font-light">Welcome to the Main Page</FlexBox>
+    <div
+      className="grid grid-cols-3 gap-3 py-5"
+    >
+      <StyledCol>
+        <AboutWidget />
+      </StyledCol>
     </div>
   );
 }
