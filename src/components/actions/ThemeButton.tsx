@@ -15,9 +15,9 @@ function ThemeButton() {
 
   const iconRender = () => {
     if (theme === "dark") {
-      return <Sun strokeWidth={1.5} />;
+      return <Sun />;
     }
-    return <Moon strokeWidth={1.5} />;
+    return <Moon />;
   };
 
   const tooltipText = theme === "dark" ? "Light Mode" : "Dark Mode";
