@@ -12,7 +12,7 @@ type Props = {
   action?: React.ReactNode,
   expandable?: boolean,
   collapsedHeight?: number,
-  children: React.ReactNode
+  children?: React.ReactNode
 }
 
 function WidgetCard({
