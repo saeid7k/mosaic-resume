@@ -3,6 +3,7 @@
 import { cn } from "cn";
 import { ChevronsDownUp, ChevronsUpDown } from "lucide-react";
 import { useState } from "react";
+import { useElementHeight } from "@/hooks/useElementHeight";
 import { Button } from "../ui/button";
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "../ui/card";
 import FlexBox from "./FlexBox";
@@ -24,6 +25,7 @@ function WidgetCard({
 }: Props) {
 
   const [isExpanded, setIsExpanded] = useState(false);
+  const [innerRef, fullHeight] = useElementHeight<HTMLDivElement>();
 
   return (
     <Card
@@ -58,11 +60,15 @@ function WidgetCard({
           expandable ? 'overflow-auto no-scrollbar' : ''
         )}
         style={{
-          maxHeight: expandable && !isExpanded ? `${collapsedHeight}px` : '1000px',
+          maxHeight: !expandable
+            ? undefined
+            : isExpanded
+              ? fullHeight === undefined ? undefined : `${fullHeight}px`
+              : `${collapsedHeight}px`,
           transition: 'max-height 0.5s ease'
         }}
       >
-        {children}
+        <div ref={innerRef}>{children}</div>
       </CardContent>
     </Card>
   )
