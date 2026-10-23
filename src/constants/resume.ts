@@ -1,6 +1,28 @@
 const RESUME = {
   about: '💻 Full-Stack Web Developer with over 10 years of experience architecting web applications. Highly proficient in the LAMP stack, PHP/Laravel, JavaScript frameworks (Next.js, React), custom WordPress, and API integrations. Complemented by DevOps expertise in Git, Linux hosting, Docker, DNS, and CDN caching to ensure secure, high-performance deployments.\n📐 Leverages a background in Mechanical Engineering (MSc) to bring a structured, cross-disciplinary approach to complex problem-solving and system deployments, bridging the gap between complex engineering workflows and robust software architecture.',
-
+  experience: [
+    {
+      date: 'March 2025 - Present',
+      title: 'Office Manager',
+      company: 'All Season Inspection INC.',
+      location: 'Ontario, Canada',
+      description: 'Developed ERP/CRM web applications and administered cloud-based infrastructure.'
+    },
+    {
+      date: 'March 2017 - October 2024',
+      title: 'Engineering Director',
+      company: 'ESCO',
+      location: 'Tehran, Iran',
+      description: 'Developed customized internal ERP software to streamline operations while designing automotive tooling and fixtures using CAD.'
+    },
+    {
+      date: 'November 2013 - March 2017',
+      title: 'Mechanical Engineer',
+      company: 'Lola Khodro Co.',
+      location: 'Tehran, Iran',
+      description: 'CAD/CAE design and development of automotive components and tooling.'
+    },
+  ]
 };
 
 export default RESUME;
