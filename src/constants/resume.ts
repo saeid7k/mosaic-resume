@@ -25,6 +25,24 @@ const RESUME = {
       countryCode: 'IR',
       description: 'CAD/CAE design and development of automotive components and tooling.'
     },
+  ],
+  education: [
+    {
+      date: '2012 - 2013',
+      degree: 'MSc. Mechanical Engineering',
+      institution: 'Aston University',
+      location: 'Birmingham, UK',
+      countryCode: 'GB',
+      description: 'Graduated with Distinction.\nComputational Modelling, New Product Development.'
+    },
+    {
+      date: '2003 - 2008',
+      degree: 'BSc. Mechanical Engineering',
+      institution: 'Azad University',
+      location: 'Abhar, Iran',
+      countryCode: 'IR',
+      description: 'CAD design, Programming, Automatic Control Systems.'
+    }
   ]
 };
 
