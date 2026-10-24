@@ -4,8 +4,9 @@ const RESUME = {
     {
       date: 'March 2025 - Present',
       title: 'Office Manager',
-      company: 'All Season Inspection INC.',
+      company: 'All Season Inspection',
       location: 'Ontario, Canada',
+      countryCode: 'CA',
       description: 'Developed ERP/CRM web applications and administered cloud-based infrastructure.'
     },
     {
@@ -13,6 +14,7 @@ const RESUME = {
       title: 'Engineering Director',
       company: 'ESCO',
       location: 'Tehran, Iran',
+      countryCode: 'IR',
       description: 'Developed customized internal ERP software to streamline operations while designing automotive tooling and fixtures using CAD.'
     },
     {
@@ -20,6 +22,7 @@ const RESUME = {
       title: 'Mechanical Engineer',
       company: 'Lola Khodro Co.',
       location: 'Tehran, Iran',
+      countryCode: 'IR',
       description: 'CAD/CAE design and development of automotive components and tooling.'
     },
   ]
