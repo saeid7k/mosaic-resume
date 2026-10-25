@@ -57,7 +57,7 @@ function WidgetCard({
       <CardContent
         className={cn(
           "font-light whitespace-pre-wrap",
-          expandable ? 'overflow-auto no-scrollbar' : ''
+          expandable ? 'overflow-auto no-scrollbar scroll-fade' : ''
         )}
         style={{
           maxHeight: !expandable
