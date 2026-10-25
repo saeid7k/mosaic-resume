@@ -27,7 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col px-2">
+      <body className="min-h-full flex flex-col">
         <NextThemeProvider>{children}</NextThemeProvider>
       </body>
     </html>
