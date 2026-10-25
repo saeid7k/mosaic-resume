@@ -1,13 +1,17 @@
-import RESUME from "@/constants/resume";
 import WidgetCard from "../containers/WidgetCard";
 
-function AboutWidget() {
+type Props = {
+  title: React.ReactNode;
+  text: string;
+};
 
-  const paragraphs = RESUME.about.split('\n');
+function TextWidget({ title, text }: Props) {
+
+  const paragraphs = text.split('\n');
 
   return (
     <WidgetCard
-      title="About"
+      title={title}
       expandable
     >
       {paragraphs.map((paragraph, index) => (
@@ -17,4 +21,4 @@ function AboutWidget() {
   )
 }
 
-export default AboutWidget;
+export default TextWidget;
