@@ -1,5 +1,6 @@
 import EducationWidget from "@/components/Widgets/EducationWidget";
 import ExperienceWidget from "@/components/Widgets/ExperienceWidget";
+import SkillsWidget from "@/components/Widgets/SkillsWidget";
 import TextWidget from "@/components/Widgets/TextWidget";
 import RESUME from "@/constants/resume";
 
@@ -16,6 +17,9 @@ export default function Page() {
         <TextWidget title="About" text={RESUME.about} />
         <ExperienceWidget />
         <EducationWidget />
+      </StyledCol>
+      <StyledCol>
+        <SkillsWidget title="Tech Skills" skills={RESUME?.tech_skills ?? []} />
       </StyledCol>
     </div>
   );
