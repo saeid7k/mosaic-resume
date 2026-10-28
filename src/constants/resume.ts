@@ -43,6 +43,22 @@ const RESUME = {
       countryCode: 'IR',
       description: 'CAD design, Programming, Automatic Control Systems.'
     }
+  ],
+  tech_skills: [
+    'PHP',
+    'Laravel',
+    'HTML/CSS',
+    'JavaScript',
+    'TypeScript',
+    'React',
+    'Next.js',
+    'Tailwind CSS',
+    'MySQL',
+    'MongoDB',
+    'Linux',
+    'WordPress',
+    'Git',
+    'Docker',
   ]
 };
 
