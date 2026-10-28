@@ -4,6 +4,7 @@ type Props = {
   direction?: "row" | "col" | "row-reverse" | "col-reverse";
   justify?: "start" | "center" | "end" | "between" | "around" | "evenly" | "stretch";
   align?: "start" | "center" | "end" | "stretch" | "baseline" | null;
+  wrap?: "nowrap" | "wrap" | "wrap-reverse"; 
   gap?: number; 
   className?: string;
   children?: React.ReactNode;
@@ -39,10 +40,17 @@ const gapClasses: Record<number, string> = {
   6: "gap-6", 8: "gap-8", 10: "gap-10", 12: "gap-12", 16: "gap-16",
 };
 
+const wrapClasses = {
+  nowrap: "flex-nowrap",
+  wrap: "flex-wrap",
+  "wrap-reverse": "flex-wrap-reverse",
+} as const;
+
 function FlexBox({
   direction = "row",
   justify = "start",
   align = null,
+  wrap = "wrap",
   gap = 1,
   children,
   className,
@@ -53,7 +61,7 @@ function FlexBox({
   return (
     <div className={cn(
       "flex",
-      directionClasses[direction], justifyClasses[justify], alignClass, gapClasses[gap], className
+      directionClasses[direction], justifyClasses[justify], alignClass, wrapClasses[wrap], gapClasses[gap], className
     )}>
       {children}
     </div>
