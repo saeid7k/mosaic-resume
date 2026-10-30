@@ -47,7 +47,8 @@ const RESUME = {
   tech_skills: [
     'PHP',
     'Laravel',
-    'HTML/CSS',
+    'HTML',
+    'CSS',
     'JavaScript',
     'TypeScript',
     'React',
