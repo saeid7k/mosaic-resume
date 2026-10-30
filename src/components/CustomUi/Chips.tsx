@@ -1,5 +1,5 @@
 import { cn } from "cn";
-import type { ReactNode } from "react";
+import Image, { type StaticImageData } from "next/image";
 
 const colorClasses = {
   red: "text-red-600 bg-red-100",
@@ -48,9 +48,18 @@ const borderClasses = (border: Props["border"]) => {
   }
 }
 
+const iconSize = {
+  xs: 12,
+  sm: 16,
+  md: 20,
+  lg: 24,
+  xl: 28
+}
+
 type Props = {
   title?: string;
-  icon?: ReactNode;
+  icon?: StaticImageData | string;
+  iconDark?: StaticImageData | string;
   color?: keyof typeof colorClasses;
   size?: keyof typeof sizeClasses;
   pill?: boolean;
@@ -61,6 +70,7 @@ type Props = {
 function Chips({
   title,
   icon,
+  iconDark,
   color = "slate",
   size = "md",
   pill = true,
@@ -78,7 +88,24 @@ function Chips({
         borderClasses(border)
       )}
     >
-      {icon}
+      {icon && (
+        <Image
+          src={icon}
+          alt={title ?? ""}
+          width={iconSize[size]}
+          height={iconSize[size]}
+          className={iconDark ? "dark:hidden" : undefined}
+        />
+      )}
+      {iconDark && (
+        <Image
+          src={iconDark}
+          alt={title ?? ""}
+          width={iconSize[size]}
+          height={iconSize[size]}
+          className="hidden dark:block"
+        />
+      )}
       <span>{title}</span>
     </div>
   );

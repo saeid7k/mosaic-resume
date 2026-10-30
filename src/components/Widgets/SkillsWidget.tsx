@@ -1,3 +1,5 @@
+import { getBrandDarkImage, getBrandImage } from "@/constants/images";
+import type { StaticImageData } from "next/image";
 import { ReactNode } from "react";
 import FlexBox from "../containers/FlexBox";
 import WidgetCard from "../containers/WidgetCard";
@@ -15,15 +17,19 @@ function SkillsWidget({ title, skills }: Props) {
       title={title ?? "Skills"}
     >
       <FlexBox >
-        {skills.map((skill, index) => (
-          <Chips
-            key={index}
-            title={skill}
-            color='light'
-            size="sm"
-            border
-          />
-        ))}
+        {skills.map((skill, index) => {
+          return (
+            <Chips
+              key={index}
+              title={skill}
+              color='light'
+              size="sm"
+              border
+              icon={getBrandImage(skill) as StaticImageData | undefined}
+              iconDark={getBrandDarkImage(skill) as StaticImageData | undefined}
+            />
+          )
+        })}
       </FlexBox>
     </WidgetCard>
   )
