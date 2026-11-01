@@ -5,7 +5,7 @@ type Props = {
   justify?: "start" | "center" | "end" | "between" | "around" | "evenly" | "stretch";
   align?: "start" | "center" | "end" | "stretch" | "baseline" | null;
   wrap?: "nowrap" | "wrap" | "wrap-reverse"; 
-  gap?: number; 
+  gap?: keyof typeof gapClasses; 
   className?: string;
   children?: React.ReactNode;
 }
