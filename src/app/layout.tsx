@@ -6,13 +6,13 @@ import BIO from "@/constants/bio";
 import { NextThemeProvider } from "./providers";
 
 const geistSans = localFont({
-  src: "./fonts/Geist-Variable.woff2",
+  src: "./assets/fonts/Geist-Variable.woff2",
   variable: "--font-geist-sans",
   fallback: ["system-ui", "Arial", "sans-serif"],
 });
 
 const geistMono = localFont({
-  src: "./fonts/GeistMono-Variable.woff2",
+  src: "./assets/fonts/GeistMono-Variable.woff2",
   variable: "--font-geist-mono",
   fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
 });
