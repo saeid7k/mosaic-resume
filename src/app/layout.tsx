@@ -4,6 +4,7 @@ import "./globals.css";
 import CONFIGS from "@/constants/configs";
 import BIO from "@/constants/bio";
 import { NextThemeProvider } from "./providers";
+import { Toaster } from "@/components/ui/toast";
 
 const geistSans = localFont({
   src: "./assets/fonts/Geist-Variable.woff2",
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <body className="min-h-full flex flex-col">
         <NextThemeProvider>{children}</NextThemeProvider>
+        <Toaster />
       </body>
     </html>
   );
