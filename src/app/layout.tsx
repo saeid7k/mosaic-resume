@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import CONFIGS from "@/constants/configs";
 import BIO from "@/constants/bio";
-import { NextThemeProvider } from "./providers";
+import { NextThemeProvider, QueryProvider } from "./providers";
 import { Toaster } from "@/components/ui/toast";
 
 const geistSans = localFont({
@@ -31,7 +31,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <NextThemeProvider>{children}</NextThemeProvider>
+        <QueryProvider>
+          <NextThemeProvider>{children}</NextThemeProvider>
+        </QueryProvider>
         <Toaster />
       </body>
     </html>
