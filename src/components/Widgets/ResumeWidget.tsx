@@ -6,6 +6,7 @@ import WidgetCard from "../containers/WidgetCard";
 import { Button } from "../ui/button";
 import { downloadUrl } from "@/Utils/downloadHelper";
 import { toast } from "../ui/toast";
+import ResumeDrawer from "../Resume/ResumeDrawer";
 import BIO from "@/constants/bio";
 
 function ResumeWidget() {
@@ -34,12 +35,14 @@ function ResumeWidget() {
       title="Resume"
     >
       <FlexBox gap={2}>
-        <Button
-          variant="outline"
-        >
-          <Eye />
-          <span>View</span>
-        </Button>
+        <ResumeDrawer
+          trigger={
+            <Button variant="outline">
+              <Eye />
+              <span>View</span>
+            </Button>
+          }
+        />
         <Button
           variant="outline"
           onClick={handleDownload}
