@@ -60,7 +60,7 @@ function ResizableDrawer({
       <SheetContent
         className={cn(
           width === null ? defaultClassName : "!max-w-full",
-          'gap-0'
+          'gap-0 duration-300'
         )}
         style={width === null ? undefined : { width }}
       >
