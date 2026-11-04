@@ -1,19 +1,25 @@
 "use client";
 
+import BIO from "@/constants/bio";
+import { downloadUrl } from "@/Utils/downloadHelper";
 import { Download, Eye } from "lucide-react";
+import { useState } from "react";
 import FlexBox from "../containers/FlexBox";
 import WidgetCard from "../containers/WidgetCard";
-import { Button } from "../ui/button";
-import { downloadUrl } from "@/Utils/downloadHelper";
-import { toast } from "../ui/toast";
 import ResumeDrawer from "../Resume/ResumeDrawer";
-import BIO from "@/constants/bio";
+import { Button } from "../ui/button";
+import { Spinner } from "../ui/spinner";
+import { toast } from "../ui/toast";
 
 function ResumeWidget() {
 
   const fileName = `Resume - ${BIO.fullname}.pdf`
 
+  const [isDownloading, setIsDownloading] = useState(false);
+
   function handleDownload() {
+    if (isDownloading) return;
+    setIsDownloading(true);
     void downloadUrl("/api/resume", fileName, {
       onSuccess: () => {
         toast.add({
@@ -27,7 +33,7 @@ function ResumeWidget() {
           type: "error",
         });
       },
-    });
+    }).finally(() => setIsDownloading(false));
   }
 
   return (
@@ -46,8 +52,9 @@ function ResumeWidget() {
         <Button
           variant="outline"
           onClick={handleDownload}
+          disabled={isDownloading}
         >
-          <Download />
+          {isDownloading ? <Spinner /> : <Download />}
           <span>Download</span>
         </Button>
       </FlexBox>
