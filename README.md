@@ -2,6 +2,13 @@
 
 ## Running locally (without Docker)
 
+Create your env files from the examples (both are git-ignored), then fill in the values:
+
+```bash
+cp .env.example .env
+cp .env.local.example .env.local
+```
+
 Install dependencies and start the dev server:
 
 ```bash

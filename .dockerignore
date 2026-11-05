@@ -4,4 +4,4 @@ node_modules
 .pnp.*
 npm-debug.log*
 .env*
-!.env.example
+!.env*.example

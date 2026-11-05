@@ -4,6 +4,9 @@ services:
       context: .
     ports:
       - "3000:3000"
+    env_file:
+      - .env
+      - .env.local
     restart: unless-stopped
 
   dev:
@@ -12,6 +15,9 @@ services:
       target: dev
     ports:
       - "3000:3000"
+    env_file:
+      - .env
+      - .env.local
     volumes:
       - .:/app
     environment:
