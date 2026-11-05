@@ -7,3 +7,18 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Code Generation
+- Always use `axios` for requests and TanStack `useQuery` / `useMutation` for calling requests and state management.
+
+## Commits & Pull Requests
+When generating commit messages, PR titles, or PR descriptions, follow these rules:
+
+### Title Rules
+- Must use Conventional Commit format: `<type>: <short summary>`
+- Allowed types: `feat`, `fix`, `hotfix`, `refactor`, `docs`, `style`, `test`, `chore`
+- Keep titles under 100 characters, lower case, no period at the end.
+
+### Description / Body Rules
+- Format the description **exclusively** as a bulleted list (`- `).
+- Each bullet point should describe a single logical change made in the commit/PR.
