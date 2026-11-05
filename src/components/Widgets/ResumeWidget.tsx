@@ -74,8 +74,8 @@ function ResumeWidget() {
     <WidgetCard
       title="Resume"
     >
-      <FlexBox direction="col" gap={2}>
-        <FlexBox gap={2}>
+      <div className="flex flex-col gap-2">
+        <div className="grid grid-cols-2 gap-2">
           <ResumeDrawer
             trigger={
               <Button variant="outline">
@@ -92,9 +92,9 @@ function ResumeWidget() {
             {isDownloading ? <Spinner /> : <Download />}
             <span>Download</span>
           </Button>
-        </FlexBox>
+        </div>
         
-        <Collapsible className="rounded-md data-open:bg-muted w-full">
+        <Collapsible className="rounded-md data-open:bg-muted">
           <CollapsibleTrigger
             render={
               <Button variant="outline" className="w-full">
@@ -122,7 +122,7 @@ function ResumeWidget() {
             </form>
           </CollapsibleContent>
         </Collapsible>
-      </FlexBox>
+      </div>
     </WidgetCard>
   )
 }
