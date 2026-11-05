@@ -1,23 +1,55 @@
 "use client";
 
 import BIO from "@/constants/bio";
+import { sendResumeSchema } from "@/lib/validations/sendResume";
 import { downloadUrl } from "@/Utils/downloadHelper";
+import { useMutation } from "@tanstack/react-query";
+import axios from "axios";
 import { ChevronDownIcon, Download, Eye, Mail } from "lucide-react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import FlexBox from "../containers/FlexBox";
 import WidgetCard from "../containers/WidgetCard";
 import ResumeDrawer from "../Resume/ResumeDrawer";
 import { Button } from "../ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../ui/collapsible";
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "../ui/input-group";
+import { Input } from "../ui/input";
 import { Spinner } from "../ui/spinner";
 import { toast } from "../ui/toast";
 
 function ResumeWidget() {
 
-  const fileName = `Resume - ${BIO.fullname}.pdf`
+  // States
 
   const [isDownloading, setIsDownloading] = useState(false);
+  const [email, setEmail] = useState("");
+  const isEmailValid = useMemo(() => sendResumeSchema.validate({ email }), [email]);
+
+  // Query & Mutations
+  
+  const sendMutation = useMutation({
+    mutationFn: (to: string) => axios.post("/api/resume/send", { email: to }),
+    onSuccess: () => {
+      toast.add({ title: "Resume sent to your email", type: "success" });
+      setEmail("");
+    },
+    onError: (err: any) => {
+      toast.add({
+        title: err?.response?.data?.error || "Failed to send email",
+        type: "error",
+      });
+    },
+  });
+  const isSending = sendMutation.isPending;
+  
+  function handleSend(e: React.SubmitEvent) {
+    e.preventDefault();
+    if (isSending || !isEmailValid) return;
+    sendMutation.mutate(email);
+  }
+
+  // Derived States
+
+  const fileName = `Resume - ${BIO.fullname}.pdf`
 
   function handleDownload() {
     if (isDownloading) return;
@@ -73,12 +105,21 @@ function ResumeWidget() {
             }
           />
           <CollapsibleContent className="flex flex-col items-start gap-2 p-2 text-sm">
-            <InputGroup className="w-full bg-light rounded-sm">
-              <InputGroupInput placeholder="Type your email address" />
-              <InputGroupAddon align="inline-end">
-                <InputGroupButton variant="default" >Send</InputGroupButton>
-              </InputGroupAddon>
-            </InputGroup>
+            <form className="w-full" onSubmit={handleSend}>
+              <FlexBox>
+                <Input
+                  type="email"
+                  placeholder="Type your email address"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  disabled={isSending}
+                  className="bg-light w-auto flex-1"
+                />
+                <Button type="submit" variant="default" disabled={isSending || !isEmailValid}>
+                  {isSending ? <Spinner /> : "Send"}
+                </Button>
+              </FlexBox>
+            </form>
           </CollapsibleContent>
         </Collapsible>
       </FlexBox>

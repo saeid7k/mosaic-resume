@@ -1,0 +1,43 @@
+import BIO from "@/constants/bio";
+import { sendEmail } from "@/lib/mailer";
+import { sendResumeSchema } from "@/lib/validations/sendResume";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+
+export async function POST(request: Request) {
+  const body = await request.json().catch(() => null);
+  
+  const parsed = sendResumeSchema.safeParse(body);
+  if (!parsed.success) {
+    return Response.json(
+      { success: false, error: parsed.error.issues[0]?.message ?? "Invalid email address" },
+      { status: 400 },
+    );
+  }
+  const { email } = parsed.data;
+
+  const resumeFileBuffer = await readFile(
+    join(process.cwd(), "src/app/assets/documents/resume.pdf"),
+  );
+
+  const result = await sendEmail({
+    to: email,
+    fromName: BIO.fullname,
+    subject: `Resume - ${BIO.fullname}`,
+    htmlContent: `<p>Hello,</p><p>Please find the resume of ${BIO.fullname} attached.</p>`,
+    attachments: [
+      {
+        name: `Resume - ${BIO.fullname}.pdf`,
+        content: resumeFileBuffer.toString("base64"),
+      },
+    ],
+  });
+
+  if (!result.ok) {
+    return Response.json({ success: false, error: result.message }, { status: result.status });
+  }
+
+  return Response.json({ success: true });
+}
+
+
