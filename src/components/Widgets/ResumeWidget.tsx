@@ -78,7 +78,7 @@ function ResumeWidget() {
         <div className="grid grid-cols-2 gap-2">
           <ResumeDrawer
             trigger={
-              <Button variant="outline">
+              <Button variant="outline" className='h-10'>
                 <Eye />
                 <span>View</span>
               </Button>
@@ -88,6 +88,7 @@ function ResumeWidget() {
             variant="outline"
             onClick={handleDownload}
             disabled={isDownloading}
+            className='h-10'
           >
             {isDownloading ? <Spinner /> : <Download />}
             <span>Download</span>
@@ -97,7 +98,7 @@ function ResumeWidget() {
         <Collapsible className="rounded-md data-open:bg-muted">
           <CollapsibleTrigger
             render={
-              <Button variant="outline" className="w-full">
+              <Button variant="outline" className="w-full h-10">
                 <Mail />
                 Receive via email
                 <ChevronDownIcon className="ml-auto group-data-panel-open/button:rotate-180" />
