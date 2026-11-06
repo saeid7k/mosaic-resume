@@ -15,7 +15,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 When generating commit messages, PR titles, or PR descriptions, follow these rules:
 
 ### Title Rules
-- Must use Conventional Commit format: `<type>: <short summary>`
+- Must use Conventional Commit format: `<type>(<scope>): <short summary>`
 - Allowed types: `feat`, `fix`, `hotfix`, `refactor`, `docs`, `style`, `test`, `chore`
 - Keep titles under 100 characters, lower case, no period at the end.
 
