@@ -1,4 +1,5 @@
 import BIO from "@/constants/bio";
+import resumeEmailContent from "@/emails/resume/content";
 import { sendEmail } from "@/lib/mailer";
 import { sendResumeSchema } from "@/lib/validations/sendResume";
 import { readFile } from "node:fs/promises";
@@ -24,7 +25,7 @@ export async function POST(request: Request) {
     to: email,
     fromName: BIO.fullname,
     subject: `Resume - ${BIO.fullname}`,
-    htmlContent: `<p>Hello,</p><p>Please find the resume of ${BIO.fullname} attached.</p>`,
+    htmlContent: await resumeEmailContent(),
     attachments: [
       {
         name: `Resume - ${BIO.fullname}.pdf`,
