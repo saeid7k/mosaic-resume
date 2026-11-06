@@ -17,6 +17,7 @@ When generating commit messages, PR titles, or PR descriptions, follow these rul
 ### Title Rules
 - Must use Conventional Commit format: `<type>(<scope>): <short summary>`
 - Allowed types: `feat`, `fix`, `hotfix`, `refactor`, `docs`, `style`, `test`, `chore`
+- The scope in the title should be the part of the codebase affected by the change and written in kebab-case, e.g., resume-widget, layout.
 - Keep titles under 100 characters, lower case, no period at the end.
 
 ### Description / Body Rules
