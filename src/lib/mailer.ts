@@ -46,12 +46,15 @@ export async function sendEmail({
       {
         headers: {
           "api-key": apiKey,
-          Accept: "application/json",
+          "Content-Type": "application/json",
+          "Accept": "application/json",
         },
       },
     );
-  } catch {
-    return { ok: false, status: 502, message: "Failed to send email" };
+  } catch (error: any) {
+    const status = error?.response?.status || 502;
+    const message = error?.response?.data?.message || error?.message || "Failed to send email";
+    return { ok: false, status, message };
   }
 
   return { ok: true, status: 200, message: "Email sent successfully" };
