@@ -1,8 +1,8 @@
-import EducationWidget from "@/components/Widgets/EducationWidget";
-import ExperienceWidget from "@/components/Widgets/ExperienceWidget";
-import ResumeWidget from "@/components/Widgets/ResumeWidget";
-import SkillsWidget from "@/components/Widgets/SkillsWidget";
-import TextWidget from "@/components/Widgets/TextWidget";
+import EducationWidget from "@/components/widgets/EducationWidget";
+import ExperienceWidget from "@/components/widgets/ExperienceWidget";
+import ResumeWidget from "@/components/widgets/ResumeWidget";
+import SkillsWidget from "@/components/widgets/SkillsWidget";
+import TextWidget from "@/components/widgets/TextWidget";
 import RESUME from "@/constants/resume";
 
 function StyledCol({ children }: { children: React.ReactNode }) {

@@ -4,7 +4,7 @@ import { useWindow } from "@/hooks/useWindow";
 import { cn } from "cn";
 import ThemeButton from "../actions/ThemeButton";
 import FlexBox from "../containers/FlexBox";
-import ProfileStack from "../Profile/ProfileStack";
+import ProfileStack from "../profile/ProfileStack";
 
 function MainHeader() {
 

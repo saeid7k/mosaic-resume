@@ -1,11 +1,11 @@
 "use client";
 
-import type { ReactElement } from "react";
-import axios from "axios";
 import { useQuery } from "@tanstack/react-query";
-import ResizableDrawer from "../CustomUi/ResizableDrawer";
+import axios from "axios";
+import type { ReactElement } from "react";
+import Empty from "../customUi/Empty";
+import ResizableDrawer from "../customUi/ResizableDrawer";
 import { Spinner } from "../ui/spinner";
-import Empty from "../CustomUi/Empty";
 
 async function fetchResumeUrl() {
   const { data } = await axios.get<Blob>("/api/resume", {

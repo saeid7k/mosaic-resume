@@ -9,7 +9,7 @@ import { ChevronDownIcon, Download, Eye, Mail } from "lucide-react";
 import { useMemo, useState } from "react";
 import FlexBox from "../containers/FlexBox";
 import WidgetCard from "../containers/WidgetCard";
-import ResumeDrawer from "../Resume/ResumeDrawer";
+import ResumeDrawer from "../resume/ResumeDrawer";
 import { Button } from "../ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../ui/collapsible";
 import { Input } from "../ui/input";

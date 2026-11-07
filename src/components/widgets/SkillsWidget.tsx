@@ -3,7 +3,7 @@ import type { StaticImageData } from "next/image";
 import { ReactNode } from "react";
 import FlexBox from "../containers/FlexBox";
 import WidgetCard from "../containers/WidgetCard";
-import Chips from "../CustomUi/Chips";
+import Chips from "../customUi/Chips";
 
 type Props = {
   title?: string | ReactNode
