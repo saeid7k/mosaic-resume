@@ -45,12 +45,14 @@ function toKey(brand: string) {
   return lodash.camelCase(brand.toLowerCase().replaceAll(".", ""));
 }
 
+type brandElementType = Record<string, StaticImageData | Record<string, StaticImageData>>;
+
 function getBrandDarkImage(brand: string) {
-  return (IMAGES.brands.dark as Record<string, StaticImageData>)[toKey(brand)];
+  return (IMAGES.brands.dark as brandElementType)[toKey(brand)];
 }
 
 function getBrandImage(brand: string) {
-  return (IMAGES.brands as Record<string, StaticImageData | Record<string, StaticImageData>>)[toKey(brand)];
+  return (IMAGES.brands as brandElementType)[toKey(brand)];
 }
 
 export { IMAGES as default, getBrandImage, getBrandDarkImage };
