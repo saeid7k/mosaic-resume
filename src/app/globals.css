@@ -10,6 +10,8 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
+  --color-link: var(--link);
+  --color-link-hover: var(--link-hover);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -51,14 +53,16 @@
 :root {
   --background: theme('colors.stone.100');
   --foreground: theme('colors.stone.900');
-  --card: oklch(1 0 0);
-  --card-foreground: theme('colors.stone.900');
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
   --primary: oklch(0.205 0 0);
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
+  --link: theme('colors.blue.600');
+  --link-hover: theme('colors.blue.800');
+  --card: oklch(1 0 0);
+  --card-foreground: theme('colors.stone.900');
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
   --muted: theme('colors.stone.200');
   --muted-foreground: oklch(0.556 0 0);
   --light: theme('colors.stone.50');
@@ -88,14 +92,16 @@
 .dark {
   --background: theme('colors.stone.800');
   --foreground: theme('colors.stone.100');
-  --card: oklch(0.205 0 0);
-  --card-foreground: theme('colors.stone.100');
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
   --primary: oklch(0.922 0 0);
   --primary-foreground: oklch(0.205 0 0);
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
+  --link: theme('colors.blue.400');
+  --link-hover: theme('colors.blue.300');
+  --card: oklch(0.205 0 0);
+  --card-foreground: theme('colors.stone.100');
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
   --muted: theme('colors.stone.800');
   --muted-foreground: oklch(0.708 0 0);
   --light: theme('colors.stone.900');
@@ -136,6 +142,14 @@
 
   p {
     margin-bottom: 0.5rem;
+  }
+
+  a {
+    color: var(--color-link);
+  }
+
+  a:hover {
+    color: var(--color-link-hover);
   }
 
   button:not(:disabled),
