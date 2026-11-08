@@ -1,9 +1,12 @@
+import artconsoleCover from "@/app/assets/images/projects/artconsole/cover.png";
+import advisorBuddyCover from "@/app/assets/images/projects/advisorbuddy/cover.png";
+
 const RESUME = {
   about: '💻 Full-Stack Web Developer with over 10 years of experience architecting web applications. Highly proficient in the LAMP stack, PHP/Laravel, JavaScript frameworks (Next.js, React), custom WordPress, and API integrations. Complemented by DevOps expertise in Git, Linux hosting, Docker, DNS, and CDN caching to ensure secure, high-performance deployments.\n📐 Leverages a background in Mechanical Engineering (MSc) to bring a structured, cross-disciplinary approach to complex problem-solving and system deployments, bridging the gap between complex engineering workflows and robust software architecture.',
   experience: [
     {
       date: 'March 2025 - Present',
-      title: 'Office Manager',
+      title: 'Office Manager | Web Developer',
       company: 'All Season Inspection',
       location: 'Ontario, Canada',
       countryCode: 'CA',
@@ -60,6 +63,39 @@ const RESUME = {
     'WordPress',
     'Git',
     'Docker',
+  ],
+  projects: [
+    {
+      name: 'ArtConsole',
+      cover: artconsoleCover,
+      title: 'AI-Native Gallery Management Software',
+      description: 'AI-powered and built for scale, ArtConsole is an advanced multi-tenant platform that transforms how artists and galleries manage their business. It instantly generates professional art statements and realistic virtual room mockups to help collectors visualize pieces in their space. As a complete digital hub, it effortlessly handles inventory, CRM, and automated invoicing, eliminating tedious admin work so creators can focus entirely on their art.',
+      url: 'https://artconsole.io',
+      github: 'https://github.com/saeid7k/artconsole',
+      tech: [
+        'Laravel',
+        'Next.js',
+        'TypeScript',
+        'Ant Design',
+        'MySQL',
+        'Docker',
+      ]
+    },
+    {
+      name: 'AdvisorBuddy',
+      cover: advisorBuddyCover,
+      title: 'ERP SaaS for the Energy Sector',
+      description: 'Powering operations for over 200 active enterprise users, AdvisorBuddy is a comprehensive ERP and CRM platform that automates complex energy sector auditing. It handles heavy daily workflows through seamless integrations with Stripe, QuickBooks, and geospatial APIs for map-based route optimization. To ensure precision at scale, native AI tools instantly analyze technical documents and H2K files to detect auditor errors and flag anomalies, driving massive operational efficiency.',
+      url: 'https://advisorbuddy.ca',
+      tech: [
+        'Laravel',
+        'React',
+        'Tailwind CSS',
+        'MySQL',
+        'MongoDB',
+        'Linux',
+      ]
+    }
   ]
 };
 
