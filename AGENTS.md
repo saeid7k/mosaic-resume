@@ -9,7 +9,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 <!-- END:nextjs-agent-rules -->
 
 ## Code Generation
-- Always use `axios` for requests and TanStack `useQuery` / `useMutation` for calling requests and state management.
+- Prefer using `axios` for requests and TanStack `useQuery` / `useMutation` for calling requests and state management when appropriate.
 
 ## Commits & Pull Requests
 When generating commit messages, PR titles, or PR descriptions, follow these rules:
