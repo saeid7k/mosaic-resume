@@ -15,6 +15,8 @@ import linux from "@/app/assets/images/brands/linux.svg";
 import wordpress from "@/app/assets/images/brands/wordpress.svg";
 import git from "@/app/assets/images/brands/git.svg";
 import docker from "@/app/assets/images/brands/docker.svg";
+import github from "@/app/assets/images/brands/github.svg";
+import githubDark from "@/app/assets/images/brands/github-dark.svg";
 import lodash from "lodash";
 
 const IMAGES = {
@@ -34,9 +36,11 @@ const IMAGES = {
     linux,
     wordpress,
     git,
+    github,
     docker,
     dark: {
-      php: phpDark
+      php: phpDark,
+      github: githubDark
     }
   },
 };
@@ -45,14 +49,11 @@ function toKey(brand: string) {
   return lodash.camelCase(brand.toLowerCase().replaceAll(".", ""));
 }
 
-type brandElementType = Record<string, StaticImageData | Record<string, StaticImageData>>;
-
-function getBrandDarkImage(brand: string) {
-  return (IMAGES.brands.dark as brandElementType)[toKey(brand)];
+function getBrandImageSrc(brand: string, theme?: string): string {
+  if (theme === "dark") {
+    return (IMAGES.brands.dark as any)[toKey(brand)]?.src ?? (IMAGES.brands as any)[toKey(brand)]?.src ?? '';
+  }
+  return (IMAGES.brands as any)[toKey(brand)]?.src ?? '';
 }
 
-function getBrandImage(brand: string) {
-  return (IMAGES.brands as brandElementType)[toKey(brand)];
-}
-
-export { IMAGES as default, getBrandImage, getBrandDarkImage };
+export { IMAGES as default, getBrandImageSrc };

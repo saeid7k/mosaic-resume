@@ -59,7 +59,6 @@ const iconSize = {
 type Props = {
   title?: string;
   icon?: StaticImageData | string;
-  iconDark?: StaticImageData | string;
   color?: keyof typeof colorClasses;
   size?: keyof typeof sizeClasses;
   pill?: boolean;
@@ -70,7 +69,6 @@ type Props = {
 function Chips({
   title,
   icon,
-  iconDark,
   color = "slate",
   size = "md",
   pill = true,
@@ -94,16 +92,6 @@ function Chips({
           alt={title ?? ""}
           width={iconSize[size]}
           height={iconSize[size]}
-          className={iconDark ? "dark:hidden" : undefined}
-        />
-      )}
-      {iconDark && (
-        <Image
-          src={iconDark}
-          alt={title ?? ""}
-          width={iconSize[size]}
-          height={iconSize[size]}
-          className="hidden dark:block"
         />
       )}
       <span>{title}</span>

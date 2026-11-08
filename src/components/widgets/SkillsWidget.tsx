@@ -1,5 +1,7 @@
-import { getBrandDarkImage, getBrandImage } from "@/constants/images";
-import type { StaticImageData } from "next/image";
+'use client';
+
+import { getBrandImageSrc } from "@/constants/images";
+import { useTheme } from "next-themes";
 import { ReactNode } from "react";
 import FlexBox from "../containers/FlexBox";
 import WidgetCard from "../containers/WidgetCard";
@@ -11,6 +13,8 @@ type Props = {
 };
 
 function SkillsWidget({ title, skills }: Props) {
+
+  const { theme } = useTheme();
 
   return (
     <WidgetCard
@@ -25,8 +29,7 @@ function SkillsWidget({ title, skills }: Props) {
               color='light'
               size="sm"
               border
-              icon={getBrandImage(skill) as StaticImageData | undefined}
-              iconDark={getBrandDarkImage(skill) as StaticImageData | undefined}
+              icon={getBrandImageSrc(skill, theme)}
             />
           )
         })}
