@@ -1,9 +1,9 @@
 'use client';
 
+import { useElementSizes } from "@/hooks/useElementSizes";
 import { cn } from "cn";
 import { ChevronsDownUp, ChevronsUpDown } from "lucide-react";
-import { useState } from "react";
-import { useElementHeight } from "@/hooks/useElementHeight";
+import { ComponentPropsWithRef, useState } from "react";
 import { Button } from "../ui/button";
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "../ui/card";
 import FlexBox from "./FlexBox";
@@ -25,7 +25,7 @@ function WidgetCard({
 }: Props) {
 
   const [isExpanded, setIsExpanded] = useState(false);
-  const [innerRef, fullHeight] = useElementHeight<HTMLDivElement>();
+  const [innerRef, fullHeight] = useElementSizes<HTMLDivElement>();
 
   return (
     <Card
