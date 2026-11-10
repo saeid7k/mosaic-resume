@@ -1,5 +1,63 @@
 import { cn } from "cn";
 import Image, { type StaticImageData } from "next/image";
+import { useState } from "react";
+import AnimatedContainer from "../containers/AnimatedContainer";
+
+type Props = {
+  title?: string;
+  icon?: StaticImageData | string;
+  color?: keyof typeof colorClasses;
+  size?: keyof typeof sizeClasses;
+  pill?: boolean;
+  borderRadius?: keyof typeof borderRadiusClasses;
+  border?: boolean | "1" | "2";
+  slidingTitle?: boolean;
+  className?: string;
+};
+
+function Chips({
+  title,
+  icon,
+  color = "slate",
+  size = "md",
+  pill = true,
+  borderRadius = "md",
+  border = false,
+  slidingTitle = false,
+  className,
+}: Props) {
+
+  const [hovered, setHovered] = useState(false);
+
+  const showTitle = hovered || !slidingTitle;
+
+  return (
+    <div
+      className={cn(
+        "flex items-center gap-1",
+        colorClasses[color],
+        sizeClasses[size],
+        pill ? "rounded-full" : borderRadius ? borderRadiusClasses[borderRadius] : "",
+        borderClasses(border),
+        className
+      )}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      {icon && (
+        <Image
+          src={icon}
+          alt={title ?? ""}
+          width={iconSize[size]}
+          height={iconSize[size]}
+        />
+      )}
+      <AnimatedContainer condition={showTitle} type="expandHorizontal">
+        <span className="whitespace-nowrap">{title}</span>
+      </AnimatedContainer>
+    </div>
+  );
+}
 
 const colorClasses = {
   red: "text-red-600 bg-red-100",
@@ -16,11 +74,11 @@ const colorClasses = {
 } as const;
 
 const sizeClasses = {
-  xs: "text-xs px-1 py-0.5",
-  sm: "text-sm px-2 py-1",
-  md: "text-base px-2 py-1",
-  lg: "text-lg px-3 py-1.5",
-  xl: "text-xl px-4 py-2",
+  xs: "text-xs px-1 py-0.5 min-h-[22px]",
+  sm: "text-sm px-2 py-1 min-h-[34px]",
+  md: "text-base px-2 py-1 min-h-[38px]",
+  lg: "text-lg px-3 py-1.5 min-h-[50px]",
+  xl: "text-xl px-4 py-2 min-h-[62px]",
 } as const;
 
 const borderRadiusClasses = {
@@ -54,49 +112,6 @@ const iconSize = {
   md: 20,
   lg: 24,
   xl: 28
-}
-
-type Props = {
-  title?: string;
-  icon?: StaticImageData | string;
-  color?: keyof typeof colorClasses;
-  size?: keyof typeof sizeClasses;
-  pill?: boolean;
-  borderRadius?: keyof typeof borderRadiusClasses;
-  border?: boolean | "1" | "2";
-};
-
-function Chips({
-  title,
-  icon,
-  color = "slate",
-  size = "md",
-  pill = true,
-  borderRadius = "md",
-  border = false
-}: Props) {
-
-  return (
-    <div
-      className={cn(
-        "flex items-center gap-1",
-        colorClasses[color],
-        sizeClasses[size],
-        pill ? "rounded-full" : borderRadius ? borderRadiusClasses[borderRadius] : "",
-        borderClasses(border)
-      )}
-    >
-      {icon && (
-        <Image
-          src={icon}
-          alt={title ?? ""}
-          width={iconSize[size]}
-          height={iconSize[size]}
-        />
-      )}
-      <span>{title}</span>
-    </div>
-  );
 }
 
 export default Chips;
