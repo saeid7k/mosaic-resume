@@ -14,7 +14,7 @@ type Props = {
   expandable?: boolean,
   collapsedHeight?: number,
   children?: React.ReactNode
-} & ComponentPropsWithRef<'div'>
+} & Omit<ComponentPropsWithRef<'div'>, 'title'>
 
 function WidgetCard({
   title,
