@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
+import { cn } from "cn";
 
 type Props = {
   type?: 'fade' | 'fadeDown' | 'fadeUp' | 'fadeRight' | 'fadeLeft' | 'slideRight' | 'slideLeft' | 'expandHorizontal' | 'expandVertical';
@@ -76,7 +77,10 @@ function AnimatedContainer({ type = 'fadeDown', speed = 'normal', onlyInitial = 
           animate={animateProps[type].animate}
           exit={onlyInitial ? undefined : animateProps[type].exit}
           transition={{ duration: duration[speed] }}
-          className={className}
+          className={cn(
+            className,
+            'overflow-hidden'
+          )}
         >
           {children}
         </motion.div>
