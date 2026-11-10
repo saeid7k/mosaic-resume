@@ -14,14 +14,15 @@ type Props = {
   expandable?: boolean,
   collapsedHeight?: number,
   children?: React.ReactNode
-}
+} & ComponentPropsWithRef<'div'>
 
 function WidgetCard({
   title,
   action,
   expandable = false,
   collapsedHeight = 150,
-  children
+  children,
+  ...props
 }: Props) {
 
   const [isExpanded, setIsExpanded] = useState(false);
@@ -31,6 +32,7 @@ function WidgetCard({
     <Card
       size="sm"
       className="rounded-md"
+      {...props}
     >
       <CardHeader
         className="border-b !pb-1"
