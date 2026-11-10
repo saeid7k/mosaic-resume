@@ -77,7 +77,6 @@ const RESUME = {
         'Next.js',
         'TypeScript',
         'Ant Design',
-        'MySQL',
         'Docker',
       ]
     },
@@ -91,8 +90,6 @@ const RESUME = {
         'Laravel',
         'React',
         'Tailwind CSS',
-        'MySQL',
-        'MongoDB',
         'Linux',
       ]
     }
