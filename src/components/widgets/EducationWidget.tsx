@@ -1,10 +1,8 @@
 import RESUME from "@/constants/resume";
+import ReactCountryFlag from "react-country-flag";
 import FlexBox from "../containers/FlexBox";
 import WidgetCard from "../containers/WidgetCard";
 import { Timeline, TimelineContent, TimelineDate, TimelineHeader, TimelineIndicator, TimelineItem, TimelineSeparator, TimelineTitle } from "../reui/timeline";
-import { Separator } from "../ui/separator";
-import Quote from "../containers/Quote";
-import ReactCountryFlag from "react-country-flag";
 
 function EducationWidget() {
 
@@ -12,7 +10,7 @@ function EducationWidget() {
     <WidgetCard
       title="Education"
       expandable
-      collapsedHeight={200}
+      collapsedHeight={160}
     >
       <Timeline defaultValue={100} className="w-full max-w-md">
         {RESUME.education.map((item, index) => (
@@ -25,16 +23,16 @@ function EducationWidget() {
             <TimelineSeparator />
             <TimelineContent>
               <FlexBox justify="between">
-                <FlexBox className="h-4">
+                <FlexBox className="h-4 italic">
                   <div>{item.institution}</div>
-                  <Separator orientation="vertical" className="h-[75%] !self-center" />
+                  <div>|</div>
                   <div>{item.location}</div>
                 </FlexBox>
                 <ReactCountryFlag countryCode={item.countryCode} svg className="!h-4 !w-4" />
               </FlexBox>
-              <Quote>
+              <div>
                 {item.description}
-              </Quote>
+              </div>
             </TimelineContent>
           </TimelineItem>
         ))}

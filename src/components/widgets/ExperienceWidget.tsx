@@ -1,10 +1,8 @@
 import RESUME from "@/constants/resume";
+import ReactCountryFlag from "react-country-flag";
+import FlexBox from "../containers/FlexBox";
 import WidgetCard from "../containers/WidgetCard";
 import { Timeline, TimelineContent, TimelineDate, TimelineHeader, TimelineIndicator, TimelineItem, TimelineSeparator, TimelineTitle } from "../reui/timeline";
-import FlexBox from "../containers/FlexBox";
-import { Separator } from "../ui/separator";
-import Quote from "../containers/Quote";
-import ReactCountryFlag from "react-country-flag";
 
 function ExperienceWidget() {
 
@@ -25,16 +23,16 @@ function ExperienceWidget() {
             <TimelineSeparator />
             <TimelineContent>
               <FlexBox justify="between">
-                <FlexBox className="h-4 min-h-max">
+                <FlexBox className="h-4 min-h-max italic">
                   <div>{item.company}</div>
-                  <Separator orientation="vertical" className="h-[75%] !self-center" />
+                  <div>|</div>
                   <div>{item.location}</div>
                 </FlexBox>
                 <ReactCountryFlag countryCode={item.countryCode} svg className="!h-4 !w-4" />
               </FlexBox>
-              <Quote>
+              <div>
                 {item.description}
-              </Quote>
+              </div>
             </TimelineContent>
           </TimelineItem>
         ))}
