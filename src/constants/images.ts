@@ -17,6 +17,7 @@ import react from "@/app/assets/images/brands/react.svg";
 import tailwindCss from "@/app/assets/images/brands/tailwind-css.svg";
 import typescript from "@/app/assets/images/brands/typescript.svg";
 import wordpress from "@/app/assets/images/brands/wordpress.svg";
+import woocommerce from "@/app/assets/images/brands/woocommerce.svg";
 import lodash from "lodash";
 
 const IMAGES = {
@@ -38,6 +39,7 @@ const IMAGES = {
     git,
     github,
     docker,
+    woocommerce,
     antDesign,
     dark: {
       php: phpDark,
