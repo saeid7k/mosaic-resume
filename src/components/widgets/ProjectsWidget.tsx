@@ -22,6 +22,8 @@ function ProjectsWidget() {
     <WidgetCard
       title="Projects"
       ref={wrapperRef}
+      expandable
+      collapsedHeight={320}
     >
       <div className="flex flex-col gap-3">
         {RESUME.projects.map((project, index) => (
