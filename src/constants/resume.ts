@@ -1,5 +1,9 @@
-import artconsoleCover from "@/app/assets/images/projects/artconsole/cover.png";
-import advisorBuddyCover from "@/app/assets/images/projects/advisorbuddy/cover.png";
+import artconsoleCover from "@/app/assets/images/projects/artconsole.png";
+import advisorBuddyCover from "@/app/assets/images/projects/advisorbuddy.png";
+import caasnCover from "@/app/assets/images/projects/caasn.png";
+import moonArtCover from "@/app/assets/images/projects/moonart.png";
+import allSeasonInspectionCover from "@/app/assets/images/projects/allseasoninspection.png";
+import iranRadiatorCover from "@/app/assets/images/projects/iranradiator.png";
 
 const RESUME = {
   about: '💻 Full-Stack Web Developer with over 10 years of experience architecting web applications. Highly proficient in the LAMP stack, PHP/Laravel, JavaScript frameworks (Next.js, React), custom WordPress, and API integrations. Complemented by DevOps expertise in Git, Linux hosting, Docker, DNS, and CDN caching to ensure secure, high-performance deployments.\n📐 Leverages a background in Mechanical Engineering (MSc) to bring a structured, cross-disciplinary approach to complex problem-solving and system deployments, bridging the gap between complex engineering workflows and robust software architecture.',
@@ -91,6 +95,57 @@ const RESUME = {
         'React',
         'Tailwind CSS',
         'Linux',
+      ]
+    },
+    {
+      name: 'CAASN',
+      cover: caasnCover,
+      title: 'Canadian Academy of Sports Nutrition',
+      description: 'The Canadian Academy of Sports Nutrition (CAASN) is a leading institution dedicated to advancing sports nutrition education and research. The platform provides comprehensive resources, certification programs, and expert guidance to help athletes, coaches, and nutrition professionals optimize performance and health through evidence-based nutritional strategies.',
+      url: 'https://caasn.com',
+      tech: [
+        'WordPress',
+        'PHP',
+        'JavaScript'
+      ]
+    },
+    {
+      name: 'MoonArt Gallery',
+      cover: moonArtCover,
+      title: 'Original Artworks Gallery',
+      description: '',
+      url: 'https://moonart.ca',
+      tech: [
+        'WordPress',
+        'HTML',
+        'CSS',
+      ]
+    },
+    {
+      name: 'All Season Inspection',
+      cover: allSeasonInspectionCover,
+      title: 'Toronto Energy Audit Company',
+      description: 'All Season Inspection is a Toronto-based energy audit company that specializes in evaluating residential and commercial properties for energy efficiency. The platform enables clients to schedule audits, receive detailed energy reports, and access expert recommendations for reducing energy consumption and improving sustainability.',
+      url: 'https://allseasoninspection.com',
+      tech: [
+        'WordPress',
+        'PHP',
+        'HTML',
+        'CSS',
+        'JavaScript'
+      ]
+    },
+    {
+      name: 'IRAN Radiator',
+      cover: iranRadiatorCover,
+      title: 'HVAC E-Commerce',
+      description: 'The #1 ranked e-commerce platform for IRAN Radiator company\'s products.',
+      url: 'https://iranradiatorco.com',
+      tech: [
+        'WordPress',
+        'PHP',
+        'JavaScript',
+        'WooCommerce'
       ]
     }
   ]
