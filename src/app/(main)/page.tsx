@@ -1,3 +1,4 @@
+import CertificatesWidget from "@/components/widgets/CertificatesWidget";
 import EducationWidget from "@/components/widgets/EducationWidget";
 import ExperienceWidget from "@/components/widgets/ExperienceWidget";
 import ProjectsWidget from "@/components/widgets/ProjectsWidget";
@@ -26,6 +27,7 @@ export default function Page() {
       </StyledCol>
       <StyledCol>
         <ProjectsWidget />
+        <CertificatesWidget />
       </StyledCol>
     </div>
   );
