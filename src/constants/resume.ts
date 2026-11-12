@@ -1,9 +1,13 @@
-import artconsoleCover from "@/app/assets/images/projects/artconsole.png";
+import carceranoLogo from "@/app/assets/images/certificates/carcerano-logo.png";
+import imqLogo from "@/app/assets/images/certificates/imq-logo.png";
+import mftLogo from "@/app/assets/images/certificates/mft-logo.png";
+import sapcoLogo from "@/app/assets/images/certificates/sapco-logo.png";
 import advisorBuddyCover from "@/app/assets/images/projects/advisorbuddy.png";
-import caasnCover from "@/app/assets/images/projects/caasn.png";
-import moonArtCover from "@/app/assets/images/projects/moonart.png";
 import allSeasonInspectionCover from "@/app/assets/images/projects/allseasoninspection.png";
+import artconsoleCover from "@/app/assets/images/projects/artconsole.png";
+import caasnCover from "@/app/assets/images/projects/caasn.png";
 import iranRadiatorCover from "@/app/assets/images/projects/iranradiator.png";
+import moonArtCover from "@/app/assets/images/projects/moonart.png";
 
 const RESUME = {
   about: '💻 Full-Stack Web Developer with over 10 years of experience architecting web applications. Highly proficient in the LAMP stack, PHP/Laravel, JavaScript frameworks (Next.js, React), custom WordPress, and API integrations. Complemented by DevOps expertise in Git, Linux hosting, Docker, DNS, and CDN caching to ensure secure, high-performance deployments.\n📐 Leverages a background in Mechanical Engineering (MSc) to bring a structured, cross-disciplinary approach to complex problem-solving and system deployments, bridging the gap between complex engineering workflows and robust software architecture.',
@@ -147,6 +151,50 @@ const RESUME = {
         'JavaScript',
         'WooCommerce'
       ]
+    }
+  ],
+  certificates: [
+    {
+      name: 'JavaScript Programming',
+      issuer: 'MFT Academy',
+      date: '2016',
+      url: 'https://mftplus.com/lesson/6458/JavaScript-(Web-Design-III)',
+      logo: mftLogo
+    },
+    {
+      name: 'Advanced Web Design / HTML5 & CSS3',
+      issuer: 'MFT Academy',
+      date: '2015',
+      url: 'https://mftplus.com/lesson/6456/(HTML-&-CSS-(Web-Design-I',
+      logo: mftLogo
+    },
+    {
+      name: 'Auto Industry Design & Methodology',
+      issuer: 'CARCERANO',
+      date: '2015',
+      url: 'https://it.wikipedia.org/wiki/Carcerano_Creative_Engineering',
+      logo: carceranoLogo
+    },
+    {
+      name: 'DFMEA (Automotive)',
+      issuer: 'IMQ Academy',
+      date: '2010',
+      url: 'https://www.imq.it/en',
+      logo: imqLogo
+    },
+    {
+      name: 'Geometric Dimensioning & Tolerances (GD&T)',
+      issuer: 'SAPCO',
+      date: '2006',
+      url: 'https://www.linkedin.com/company/s-a-p-c-o',
+      logo: sapcoLogo
+    },
+    {
+      name: 'Panel Gauge & Fixture Design',
+      issuer: 'SAPCO',
+      date: '2006',
+      url: 'https://www.linkedin.com/company/s-a-p-c-o',
+      logo: sapcoLogo
     }
   ]
 };
