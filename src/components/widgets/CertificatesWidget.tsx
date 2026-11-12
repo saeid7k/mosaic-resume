@@ -16,22 +16,22 @@ function CertificatesWidget() {
         {RESUME.certificates.map((certificate, index) => (
           <div
             key={index}
-            className="grid grid-cols-[auto_1fr] gap-2"
+            className="grid grid-cols-[auto_1fr] items-center gap-2"
           >
             {certificate.logo ? (
               <Image
                 src={certificate.logo ?? ""}
                 alt={certificate.name}
-                width={40}
-                height={40}
+                width={36}
+                height={36}
                 className="dark:brightness-0 dark:invert"
               />
             ) : (
-              <div className="border" style={{ width: 40, height: 40 }} />
+              <div className="border" style={{ width: 36, height: 36 }} />
             )}
             <div>
               <div>{certificate.name}</div>
-              <div className="text-sm font-extralight text-muted-foreground">
+              <div className="text-xs text-muted-foreground">
                 <a
                   href={certificate.url} target="_blank" rel="noopener noreferrer"
                   className="text-muted-foreground hover:text-link-hover"
