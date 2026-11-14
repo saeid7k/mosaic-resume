@@ -18,6 +18,23 @@ function ProjectsWidget() {
   const { theme } = useTheme();
   const [wrapperRef, wrapperHeight, wrapperWidth] = useElementSizes<HTMLDivElement>();
 
+  const renderChipsRow = (project: typeof RESUME.projects[number]) => (
+    <div className="flex flex-nowrap w-max ms-1">
+      {project.tech.map((tech, techIndex) => (
+        <Chips
+          key={techIndex}
+          icon={getBrandImageSrc(tech, theme)}
+          title={tech}
+          slidingTitle
+          color='light'
+          size="sm"
+          border
+          className="-mx-1 hover:mx-0 bg-stone-100 dark:bg-stone-800 grayscale-100 hover:grayscale-0"
+        />
+      ))}
+    </div>
+  )
+
   return (
     <WidgetCard
       title="Projects"
@@ -31,8 +48,7 @@ function ProjectsWidget() {
             <div className="flex flex-col gap-1">
               <div
                 className={cn(
-                  "grid gap-2",
-                  (wrapperWidth ?? 1000) < 390 ? 'grid-cols-1' : 'grid-cols-[auto_1fr]'
+                  "grid gap-2 grid-cols-[auto_1fr]"
                 )}
               >
                 {project.cover ? (
@@ -54,22 +70,10 @@ function ProjectsWidget() {
                 <div>
                   <h3 className="font-semibold tracking-wide">{project.name}</h3>
                   <p>{project.title}</p>
-                  <div className="flex flex-nowrap w-max ms-1">
-                    {project.tech.map((tech, techIndex) => (
-                      <Chips
-                        key={techIndex}
-                        icon={getBrandImageSrc(tech, theme)}
-                        title={tech}
-                        slidingTitle
-                        color='light'
-                        size="sm"
-                        border
-                        className="-mx-1 hover:mx-0 bg-stone-100 dark:bg-stone-800 grayscale-100 hover:grayscale-0"
-                      />
-                    ))}
-                  </div>
+                  {wrapperWidth && wrapperWidth > 390 && renderChipsRow(project)}
                 </div>
               </div>
+              {wrapperWidth && wrapperWidth <= 390 && renderChipsRow(project)}
               <div className="flex justify-between">
                 <StyledLink href={project.url} />
                 {project.github && (
