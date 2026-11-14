@@ -64,7 +64,6 @@ const RESUME = {
     'TypeScript',
     'React',
     'Next.js',
-    'Tailwind CSS',
     'MySQL',
     'MongoDB',
     'Linux',
