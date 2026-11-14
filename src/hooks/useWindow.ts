@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 
 export function useWindow() {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [width, setWidth] = useState(typeof window !== "undefined" ? window.innerWidth : 0);
-  const [height, setHeight] = useState(typeof window !== "undefined" ? window.innerHeight : 0);
+  const [width, setWidth] = useState(0);
+  const [height, setHeight] = useState(0);
 
   useEffect(() => {
     const updateScrollState = () => setIsScrolled(window.scrollY > 0);

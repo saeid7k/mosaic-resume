@@ -4,23 +4,29 @@ import { Moon, Sun } from "lucide-react";
 import { Button } from "../ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
 import { useTheme } from "next-themes";
+import { useEffect, useState } from "react";
 
 function ThemeButton() {
 
   const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   function handleThemeToggle() {
     setTheme(theme === "dark" ? "light" : "dark");
   }
 
   const iconRender = () => {
-    if (theme === "dark") {
+    if (mounted && theme === "dark") {
       return <Sun />;
     }
     return <Moon />;
   };
 
-  const tooltipText = theme === "dark" ? "Light Mode" : "Dark Mode";
+  const tooltipText = mounted && theme === "dark" ? "Light Mode" : "Dark Mode";
 
   return (
     <Tooltip>
