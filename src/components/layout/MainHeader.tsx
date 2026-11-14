@@ -26,7 +26,7 @@ function MainHeader() {
       >
         <ProfileStack />
         <FlexBox>
-          {showSocialLinks && <SocialLinks />}
+          {showSocialLinks && <SocialLinks bordered className="h-8" />}
           <ThemeButton />
         </FlexBox>
       </FlexBox>
