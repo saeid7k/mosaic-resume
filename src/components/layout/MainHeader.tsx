@@ -5,10 +5,13 @@ import { cn } from "cn";
 import ThemeButton from "../actions/ThemeButton";
 import FlexBox from "../containers/FlexBox";
 import ProfileStack from "../profile/ProfileStack";
+import SocialLinks from "../profile/SocialLinks";
 
 function MainHeader() {
 
-  const { isScrolled } = useWindow();
+  const { isScrolled, width: windowWidth } = useWindow();
+
+  const showSocialLinks = windowWidth > 640;
 
   return (
     <header
@@ -18,10 +21,12 @@ function MainHeader() {
       )}>
       <FlexBox
         justify="between"
+        gap={2}
         className="page-section"
       >
         <ProfileStack />
         <FlexBox>
+          {showSocialLinks && <SocialLinks />}
           <ThemeButton />
         </FlexBox>
       </FlexBox>
