@@ -4,14 +4,13 @@ import { useWindow } from "@/hooks/useWindow";
 import { cn } from "cn";
 import ThemeButton from "../actions/ThemeButton";
 import FlexBox from "../containers/FlexBox";
+import ShowResponsive from "../containers/ShowResponsive";
 import ProfileStack from "../profile/ProfileStack";
 import SocialLinks from "../profile/SocialLinks";
 
 function MainHeader() {
 
-  const { isScrolled, width: windowWidth } = useWindow();
-
-  const showSocialLinks = windowWidth > 640;
+  const { isScrolled } = useWindow();
 
   return (
     <header
@@ -26,7 +25,9 @@ function MainHeader() {
       >
         <ProfileStack />
         <FlexBox>
-          {showSocialLinks && <SocialLinks bordered className="h-8" />}
+          <ShowResponsive size="sm">
+            <SocialLinks bordered className="h-8" />
+          </ShowResponsive>
           <ThemeButton />
         </FlexBox>
       </FlexBox>

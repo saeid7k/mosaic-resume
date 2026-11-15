@@ -1,5 +1,4 @@
-'use client';
-
+import ShowResponsive from "@/components/containers/ShowResponsive";
 import CertificatesWidget from "@/components/widgets/CertificatesWidget";
 import ConnectWidget from "@/components/widgets/ConnectWidget";
 import EducationWidget from "@/components/widgets/EducationWidget";
@@ -9,15 +8,12 @@ import ResumeWidget from "@/components/widgets/ResumeWidget";
 import SkillsWidget from "@/components/widgets/SkillsWidget";
 import TextWidget from "@/components/widgets/TextWidget";
 import RESUME from "@/constants/resume";
-import { useWindow } from "@/hooks/useWindow";
 
 function StyledCol({ children }: { children?: React.ReactNode }) {
   return <div className="flex flex-col gap-5">{children}</div>;
 }
 
 export default function Page() {
-
-  const { width: windowWidth } = useWindow();
 
   return (
     <div
@@ -31,7 +27,9 @@ export default function Page() {
       <StyledCol>
         <SkillsWidget title="Tech Skills" skills={RESUME?.tech_skills ?? []} />
         <ResumeWidget />
-        {windowWidth <= 640 && <ConnectWidget />}
+        <ShowResponsive size="sm" show="below">
+          <ConnectWidget />
+        </ShowResponsive>
       </StyledCol>
       <StyledCol>
         <ProjectsWidget />
