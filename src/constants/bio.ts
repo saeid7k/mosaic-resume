@@ -11,6 +11,10 @@ const BIO = {
     "x": "https://x.com/saeid7k",
     "facebook": "https://facebook.com/saeid.khajevand",
     "instagram": "https://instagram.com/saeid7k"
+  },
+  "messaging": {
+    "whatsapp": "saeid7k",
+    "telegram": "saeid7k"
   }
 };
 

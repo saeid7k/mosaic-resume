@@ -1,6 +1,7 @@
 import ShowResponsive from "@/components/containers/ShowResponsive";
 import CertificatesWidget from "@/components/widgets/CertificatesWidget";
 import ConnectWidget from "@/components/widgets/ConnectWidget";
+import ContactWidget from "@/components/widgets/ContactWidget";
 import EducationWidget from "@/components/widgets/EducationWidget";
 import ExperienceWidget from "@/components/widgets/ExperienceWidget";
 import ProjectsWidget from "@/components/widgets/ProjectsWidget";
@@ -27,6 +28,7 @@ export default function Page() {
       <StyledCol>
         <SkillsWidget title="Tech Skills" skills={RESUME?.tech_skills ?? []} />
         <ResumeWidget />
+        <ContactWidget />
         <ShowResponsive size="sm" show="below">
           <ConnectWidget />
         </ShowResponsive>
