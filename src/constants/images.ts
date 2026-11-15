@@ -15,9 +15,11 @@ import phpDark from "@/app/assets/images/brands/php-dark.svg";
 import php from "@/app/assets/images/brands/php.svg";
 import react from "@/app/assets/images/brands/react.svg";
 import tailwindCss from "@/app/assets/images/brands/tailwind-css.svg";
+import telegram from "@/app/assets/images/brands/telegram.svg";
 import typescript from "@/app/assets/images/brands/typescript.svg";
-import wordpress from "@/app/assets/images/brands/wordpress.svg";
+import whatsapp from "@/app/assets/images/brands/whatsapp.svg";
 import woocommerce from "@/app/assets/images/brands/woocommerce.svg";
+import wordpress from "@/app/assets/images/brands/wordpress.svg";
 import lodash from "lodash";
 
 const IMAGES = {
@@ -40,6 +42,8 @@ const IMAGES = {
     github,
     docker,
     woocommerce,
+    whatsapp,
+    telegram,
     antDesign,
     dark: {
       php: phpDark,
