@@ -31,7 +31,7 @@ export default function Page() {
         },
         {
           id: "skills",
-          order: { one: 5, two: 4, three: 7 },
+          order: { one: 5, two: 4, three: 4 },
           content: <SkillsWidget title="Tech Skills" skills={RESUME?.tech_skills ?? []} />,
         },
         {
@@ -41,7 +41,7 @@ export default function Page() {
         },
         {
           id: "contact",
-          order: { one: 8, two: 7, three: 4 },
+          order: { one: 8, two: 7, three: 7 },
           content: <ContactWidget />,
         },
         {
