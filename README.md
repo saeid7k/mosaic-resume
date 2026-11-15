@@ -49,3 +49,10 @@ docker compose up app --build
 ```
 
 Open [http://localhost:3000](http://localhost:3000). Stop with `Ctrl+C`, or run `docker compose down` to stop and remove the container.
+
+## Customizing Widgets
+### Ordering widgets
+
+Edit the `order` numbers in [`src/app/(main)/page.tsx`](src/app/(main)/page.tsx) to set each widget's position in the one-, two-, and three-column layouts. Lower numbers come first, filling columns from left to right and then continuing down each column. Use `null` to hide a widget in a layout; use distinct numbers to avoid ties.
+
+The layouts switch at the Tailwind `sm` (40rem) and `lg` (64rem) breakpoints. Responsive placeholders are shown until hydration selects the appropriate layout. Without JavaScript, the server-rendered one-column layout remains visible. Changing breakpoints can reset widget-local state when a widget moves between columns. Keyboard and screen-reader navigation follows each column from top to bottom, then moves to the next column.
