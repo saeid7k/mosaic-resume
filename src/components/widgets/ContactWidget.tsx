@@ -18,14 +18,14 @@ const contacts = [
   },
   {
     name: "WhatsApp",
-    value: BIO.messaging.whatsapp,
+    value: `@${BIO.messaging.whatsapp}`,
     href: `https://wa.me/${BIO.messaging.whatsapp}`,
     icon: <Image src={whatsappIcon} className={IconSizeClass} alt="WhatsApp" />,
     action: "Chat",
   },
   {
     name: "Telegram",
-    value: BIO.messaging.telegram,
+    value: `@${BIO.messaging.telegram}`,
     href: `https://t.me/${BIO.messaging.telegram}`,
     icon: <Image src={telegramIcon} className={IconSizeClass} alt="Telegram" />,
     action: "Chat",
