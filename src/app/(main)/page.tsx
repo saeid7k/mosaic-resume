@@ -20,14 +20,14 @@ export default function Page() {
           content: <TextWidget title="About" text={RESUME.about} collapsedHeight={165} />,
         },
         {
+          id: "projects",
+          order: { one: 2, two: 2, three: 2 },
+          content: <ProjectsWidget />,
+        },
+        {
           id: "experience",
           order: { one: 3, two: 3, three: 3 },
           content: <ExperienceWidget />,
-        },
-        {
-          id: "education",
-          order: { one: 4, two: 5, three: 6 },
-          content: <EducationWidget />,
         },
         {
           id: "skills",
@@ -40,19 +40,19 @@ export default function Page() {
           content: <ResumeWidget />,
         },
         {
+          id: "education",
+          order: { one: 4, two: 5, three: 6 },
+          content: <EducationWidget />,
+        },
+        {
           id: "contact",
           order: { one: 8, two: 7, three: 7 },
           content: <ContactWidget />,
         },
         {
-          id: "connect",
-          order: { one: 9, two: null, three: null },
-          content: <ConnectWidget />,
-        },
-        {
-          id: "projects",
-          order: { one: 2, two: 2, three: 2 },
-          content: <ProjectsWidget />,
+          id: "empty",
+          order: { one: 10, two: 9, three: 8 },
+          content: null,
         },
         {
           id: "certificates",
@@ -60,9 +60,9 @@ export default function Page() {
           content: <CertificatesWidget />,
         },
         {
-          id: "empty",
-          order: { one: 10, two: 9, three: 8 },
-          content: null,
+          id: "connect",
+          order: { one: 9, two: null, three: null },
+          content: <ConnectWidget />,
         },
       ]}
     />
