@@ -1,4 +1,5 @@
 import MainHeader from "@/components/layout/MainHeader";
+import MainFooter from "@/components/layout/MainFooter";
 
 export default function MainLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -9,9 +10,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
       >
         {children}
       </main>
-      <footer className="page-section">
-        <p>Main Layout Footer</p>
-      </footer>
+      <MainFooter />
     </>
   );
 }
