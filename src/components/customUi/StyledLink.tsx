@@ -3,17 +3,18 @@ import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
 type Props = {
-  href: string
+  href: string,
+  children?: React.ReactNode
 };
 
-function StyledLink({ href }: Props) {
+function StyledLink({ href, children }: Props) {
   return (
     <Link
       href={isValidUrl(href) ? href : prependUrlProtocol(href)}
       target="_blank"
       className="text-sm flex items-center gap-0 hover:gap-1 transition-all"
     >
-      {isValidUrl(href) ? new URL(href).hostname : href}
+      {children ?? (isValidUrl(href) ? new URL(href).hostname : href)}
       <ArrowUpRight size={16} />
     </Link>
   )
