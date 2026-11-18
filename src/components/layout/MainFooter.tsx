@@ -1,9 +1,12 @@
 import BIO from "@/constants/bio";
 import CONFIGS from "@/constants/configs";
-import { Divider } from "antd";
+import IMAGES from "@/constants/images";
+import { cn } from "cn";
 import { io } from "next/cache";
+import Image from "next/image";
 import { Suspense } from "react";
 import FlexBox from "../containers/FlexBox";
+import { buttonVariants } from "../ui/button";
 
 const currentYear = async () => {
   await io();
@@ -15,24 +18,29 @@ function MainFooter() {
     <footer className="border-t py-3 text-sm">
       <FlexBox
         justify="between"
-        className="page-section flex-col lg:flex-row"
+        className="page-section flex-col lg:flex-row font-light"
       >
         <div>&copy; <Suspense fallback={'2026'}>{currentYear()}</Suspense> {BIO.formalName}. All rights reserved.</div>
         <FlexBox gap={0}>
-          <div>Built with Next.js</div>
-          <Divider orientation="vertical" />
-          <div>
-            <span>View </span>
+          <FlexBox>
+            <span>View</span>
             <a
               href={CONFIGS.app.repository}
               target="_blank"
               rel="noopener noreferrer"
-              className="underline"
+              className={cn(
+                buttonVariants({ variant: "outline", size: "xs" }),
+                'text-foreground'
+              )}
             >
+              <Image
+                src={IMAGES.brands.github}
+                alt=""
+                className="w-4 h-4 dark:invert" />
               {CONFIGS.app.name}
             </a>
-            <span> on GitHub</span>
-          </div>
+            <span>on GitHub</span>
+          </FlexBox>
         </FlexBox>
       </FlexBox>
     </footer>
