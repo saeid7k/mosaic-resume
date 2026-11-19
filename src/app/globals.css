@@ -64,7 +64,7 @@
   --card: oklch(1 0 0);
   --card-foreground: theme('colors.stone.900');
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
+  --popover-foreground: theme('colors.stone.900');
   --muted: theme('colors.stone.200');
   --muted-foreground: theme('colors.stone.500');
   --light: theme('colors.stone.50');
@@ -103,7 +103,7 @@
   --card: oklch(0.205 0 0);
   --card-foreground: theme('colors.stone.100');
   --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
+  --popover-foreground: theme('colors.stone.100');
   --muted: theme('colors.stone.800');
   --muted-foreground: theme('colors.stone.400');
   --light: theme('colors.stone.900');

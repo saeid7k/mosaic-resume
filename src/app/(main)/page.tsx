@@ -6,6 +6,7 @@ import EducationWidget from "@/components/widgets/EducationWidget";
 import ExperienceWidget from "@/components/widgets/ExperienceWidget";
 import ProjectsWidget from "@/components/widgets/ProjectsWidget";
 import ResumeWidget from "@/components/widgets/ResumeWidget";
+import ServicesWidget from "@/components/widgets/ServicesWidget";
 import SkillsWidget from "@/components/widgets/SkillsWidget";
 import TextWidget from "@/components/widgets/TextWidget";
 import RESUME from "@/constants/resume";
@@ -18,6 +19,11 @@ export default function Page() {
           id: "about",
           order: { one: 1, two: 1, three: 1 },
           content: <TextWidget title="About" text={RESUME.about} collapsedHeight={165} />,
+        },
+        {
+          id: "services",
+          order: { one: 6, two: 7, three: 7 },
+          content: <ServicesWidget />,
         },
         {
           id: "projects",
@@ -36,7 +42,7 @@ export default function Page() {
         },
         {
           id: "resume",
-          order: { one: 7, two: 8, three: 5 },
+          order: { one: 8, two: 8, three: 5 },
           content: <ResumeWidget />,
         },
         {
@@ -46,22 +52,22 @@ export default function Page() {
         },
         {
           id: "contact",
-          order: { one: 8, two: 7, three: 7 },
+          order: { one: 9, two: 9, three: 10 },
           content: <ContactWidget />,
         },
         {
           id: "empty",
-          order: { one: 10, two: 9, three: 8 },
+          order: { one: 11, two: 11, three: 8 },
           content: null,
         },
         {
           id: "certificates",
-          order: { one: 6, two: 6, three: 9 },
+          order: { one: 7, two: 6, three: 9 },
           content: <CertificatesWidget />,
         },
         {
           id: "connect",
-          order: { one: 9, two: null, three: null },
+          order: { one: 10, two: null, three: null },
           content: <ConnectWidget />,
         },
       ]}

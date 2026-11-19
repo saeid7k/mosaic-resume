@@ -71,6 +71,23 @@ const RESUME = {
     'Git',
     'Docker',
   ],
+  services: [
+    {
+      key: 'web-apps',
+      title: 'SaaS & Web Apps',
+      description: 'Custom full-stack platforms, client portals, and internal ERPs tailored to streamline business operations and enhance productivity.'
+    },
+    {
+      key: 'automation',
+      title: 'AI & Automation',
+      description: 'LLM API integrations, event-driven business workflows, and collaborative AI agents that automate complex, repetitive operations.'
+    },
+    {
+      key: 'websites',
+      title: 'Custom Websites',
+      description: 'Fast, SEO-ready marketing websites and tailored WordPress builds designed for strong brand presence and effortless content updates.'
+    }
+  ] as const,
   projects: [
     {
       name: 'ArtConsole',
