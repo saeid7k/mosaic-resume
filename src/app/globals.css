@@ -2,6 +2,9 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* Tailwind Safe list for text colors */
+@source inline("text-{blue,red,green,yellow,purple,gray}-{50,100,200,300,400,500,600,700,800,900,950}");
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -176,6 +179,12 @@
 
   .bg-light {
     background-color: var(--light);
+  }
+
+  .text-ghost {
+    color: var(--muted-foreground);
+    font-weight: 300;
+    font-size: var(--text-xs);
   }
 }
 
