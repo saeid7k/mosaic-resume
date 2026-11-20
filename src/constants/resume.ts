@@ -87,7 +87,7 @@ const RESUME = {
       title: 'Custom Websites',
       description: 'Fast, SEO-ready marketing websites and tailored WordPress builds designed for strong brand presence and effortless content updates.'
     }
-  ] as const,
+  ],
   projects: [
     {
       name: 'ArtConsole',
