@@ -10,6 +10,7 @@ import FlexBox from "./FlexBox";
 
 type Props = {
   title?: React.ReactNode,
+  hint?: React.ReactNode,
   action?: React.ReactNode,
   expandable?: boolean,
   collapsedHeight?: number,
@@ -18,6 +19,7 @@ type Props = {
 
 function WidgetCard({
   title,
+  hint,
   action,
   expandable = false,
   collapsedHeight = 150,
@@ -40,6 +42,7 @@ function WidgetCard({
         <CardTitle
         >
           {title}
+          {hint && <span className="text-xs font-normal text-muted-foreground ms-3">{hint}</span>}
         </CardTitle>
         <CardAction>
           <FlexBox>
