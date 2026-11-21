@@ -84,7 +84,7 @@ function ProjectsWidget() {
                     className="text-xs font-mono text-foreground flex items-center gap-1"
                   >
                     <NextImage src={getBrandImageSrc("github", theme)} alt="GitHub" width={16} height={16} />
-                    GitHub
+                    Source
                   </Link>
                 )}
               </div>
