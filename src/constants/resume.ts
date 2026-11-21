@@ -113,7 +113,7 @@ const RESUME = {
       tech: [
         'Laravel',
         'React',
-        'Tailwind CSS',
+        'Tailwind',
         'Linux',
       ]
     },

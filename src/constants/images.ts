@@ -14,7 +14,7 @@ import nextjs from "@/app/assets/images/brands/nextjs.svg";
 import phpDark from "@/app/assets/images/brands/php-dark.svg";
 import php from "@/app/assets/images/brands/php.svg";
 import react from "@/app/assets/images/brands/react.svg";
-import tailwindCss from "@/app/assets/images/brands/tailwind-css.svg";
+import tailwind from "@/app/assets/images/brands/tailwind.svg";
 import telegram from "@/app/assets/images/brands/telegram.svg";
 import typescript from "@/app/assets/images/brands/typescript.svg";
 import whatsapp from "@/app/assets/images/brands/whatsapp.svg";
@@ -33,7 +33,7 @@ const IMAGES = {
     typescript,
     react,
     nextjs,
-    tailwindCss,
+    tailwind,
     mysql,
     mongodb,
     linux,
