@@ -75,10 +75,10 @@ const colorClasses = {
 
 const sizeClasses = {
   xs: "text-xs px-1 py-0.5 min-h-[22px]",
-  sm: "text-sm px-2 py-1 min-h-[34px]",
+  sm: "text-sm px-2 py-1 min-h-[30px]",
   md: "text-base px-2 py-1 min-h-[38px]",
-  lg: "text-lg px-3 py-1.5 min-h-[50px]",
-  xl: "text-xl px-4 py-2 min-h-[62px]",
+  lg: "text-lg px-3 py-1.5 min-h-[46px]",
+  xl: "text-xl px-4 py-2 min-h-[54px]",
 } as const;
 
 const borderRadiusClasses = {
