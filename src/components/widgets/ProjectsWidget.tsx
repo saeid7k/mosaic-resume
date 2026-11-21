@@ -12,6 +12,7 @@ import { Fragment } from "react";
 import WidgetCard from "../containers/WidgetCard";
 import Chips from "../customUi/Chips";
 import StyledLink from "../customUi/StyledLink";
+import NextImage from "next/image";
 
 function ProjectsWidget() {
 
@@ -82,7 +83,7 @@ function ProjectsWidget() {
                     target="_blank"
                     className="text-xs font-mono text-foreground flex items-center gap-1"
                   >
-                    <img src={getBrandImageSrc("github", theme)} alt="GitHub" width={16} height={16} />
+                    <NextImage src={getBrandImageSrc("github", theme)} alt="GitHub" width={16} height={16} />
                     GitHub
                   </Link>
                 )}
