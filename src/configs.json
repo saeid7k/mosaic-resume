@@ -2,6 +2,7 @@
   "app": {
     "name": "Mosaic Resume",
     "description": "A modular, card-based portfolio layout built with Next.js & Tailwind CSS.",
-    "repository": "https://github.com/saeid7k/mosaic-resume"
+    "repository": "https://github.com/saeid7k/mosaic-resume",
+    "timezone": "America/Toronto"
   }
 }
