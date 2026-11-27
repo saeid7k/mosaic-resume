@@ -9,7 +9,16 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 <!-- END:nextjs-agent-rules -->
 
 ## Code Generation
-- Prefer using `axios` for requests and TanStack `useQuery` / `useMutation` for calling requests and state management when appropriate.
+* Follow these core stack preferences and tooling guidelines for implementation:
+    * HTTP Requests: `axios`
+    * Requests State Management & Async Operations: TanStack `useQuery` and `useMutation`
+
+* Do not edit documentation files when generating code, they should only be updated when specifically required.
+
+## Validation
+* Do not create, search for, or run unit or feature tests.
+* Do not run build commands, including `npm run build` or equivalent.
+* For code changes, limit validation to syntax checks on the changed files. Report the results and leave broader local verification to me.
 
 ## Commits & Pull Requests
 When generating commit messages, PR titles, or PR descriptions, follow these rules:
