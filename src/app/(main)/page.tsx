@@ -33,7 +33,7 @@ export default function Page() {
         },
         {
           id: "experience",
-          order: { one: 3, two: 3, three: 3 },
+          order: { one: 3, two: 3, three: 6 },
           content: <ExperienceWidget />,
         },
         {
@@ -48,7 +48,7 @@ export default function Page() {
         },
         {
           id: "education",
-          order: { one: 4, two: 5, three: 6 },
+          order: { one: 4, two: 5, three: 9 },
           content: <EducationWidget />,
         },
         {
@@ -58,14 +58,14 @@ export default function Page() {
         },
         {
           id: "clock",
-          order: { one: 11, two: 11, three: 8 },
-          content: <div className="grid grid-cols-2 gap-4">
+          order: { one: 11, two: 11, three: 3 },
+          content: <div className="grid grid-cols-2 gap-5">
             <ClockWidget />
           </div> 
         },
         {
           id: "certificates",
-          order: { one: 7, two: 6, three: 9 },
+          order: { one: 7, two: 6, three: 8 },
           content: <CertificatesWidget />,
         },
         {

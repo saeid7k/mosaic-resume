@@ -47,10 +47,10 @@ export default function ClockWidget() {
     >
       <div className="flex flex-col items-center gap-3 py-2">
         {now ? (
-          <div className="relative size-[120px]">
+          <div className="relative size-[100px]">
             <Clock
               value={getClockTime(now, timeZone)}
-              size={120}
+              size={100}
               hourHandLength={40}
               hourHandWidth={2}
               minuteHandWidth={1}
@@ -60,7 +60,7 @@ export default function ClockWidget() {
               className='z-1'
             />
             {dayPeriod && (
-              <span className="absolute left-1/2 top-5 -translate-x-1/2 text-ghost tracking-wider">
+              <span className="absolute left-1/2 top-4 -translate-x-1/2 text-ghost tracking-wider">
                 {dayPeriod}
               </span>
             )}
