@@ -42,7 +42,7 @@ export default function ClockWidget() {
       title="My Time"
       className="my-time"
       action={
-        <div className="text-ghost font-mono tracking-wider">{timeZone.split("/")[1].toUpperCase()}</div>
+        <div className="text-ghost">{timeZone.split("/")[1]}</div>
       }
     >
       <div className="flex flex-col items-center gap-3 py-2">
