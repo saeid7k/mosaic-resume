@@ -1,5 +1,6 @@
 import ResponsiveWidgetGrid from "@/components/containers/ResponsiveWidgetGrid";
 import CertificatesWidget from "@/components/widgets/CertificatesWidget";
+import ClockWidget from "@/components/widgets/ClockWidget/ClockWidget";
 import ConnectWidget from "@/components/widgets/ConnectWidget";
 import ContactWidget from "@/components/widgets/ContactWidget";
 import EducationWidget from "@/components/widgets/EducationWidget";
@@ -56,9 +57,9 @@ export default function Page() {
           content: <ContactWidget />,
         },
         {
-          id: "empty",
+          id: "clock",
           order: { one: 11, two: 11, three: 8 },
-          content: null,
+          content: <ClockWidget />,
         },
         {
           id: "certificates",

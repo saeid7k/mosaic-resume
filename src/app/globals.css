@@ -169,7 +169,7 @@
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
-  
+
   .page-section {
     width: 100%;
     max-width: 1280px;
@@ -192,8 +192,25 @@
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
+
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
-  }
+  }  
+}
+
+.my-time .react-clock__face {
+  border: 0;
+}
+.my-time .react-clock__minute-mark__body {
+    background: var(--light-foreground);
+}
+.my-time .react-clock__hour-mark__body {
+    background-color: var(--foreground);
+}
+.my-time .react-clock__hour-hand__body {
+    background-color: var(--foreground);
+}
+.my-time .react-clock__minute-hand__body {
+    background-color: var(--foreground);
 }
