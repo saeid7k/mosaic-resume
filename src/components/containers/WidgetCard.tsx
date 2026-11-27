@@ -39,10 +39,9 @@ function WidgetCard({
       {...props}
     >
       <CardHeader
-        className="border-b !pb-1"
+        className="border-b !pb-1 items-center"
       >
-        <CardTitle
-        >
+        <CardTitle>
           {title}
           {hint && <span className="text-xs font-normal text-muted-foreground ms-3">{hint}</span>}
         </CardTitle>
