@@ -214,3 +214,6 @@
 .my-time .react-clock__minute-hand__body {
     background-color: var(--foreground);
 }
+.my-time .react-clock__hand {
+    transition: transform ease-out 0.3s;
+}
