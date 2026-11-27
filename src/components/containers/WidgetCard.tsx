@@ -14,6 +14,7 @@ type Props = {
   action?: React.ReactNode,
   expandable?: boolean,
   collapsedHeight?: number,
+  className?: string,
   children?: React.ReactNode
 } & Omit<ComponentPropsWithRef<'div'>, 'title'>
 
@@ -23,6 +24,7 @@ function WidgetCard({
   action,
   expandable = false,
   collapsedHeight = 150,
+  className,
   children,
   ...props
 }: Props) {
@@ -33,7 +35,7 @@ function WidgetCard({
   return (
     <Card
       size="sm"
-      className="rounded-md"
+      className={cn("rounded-md", className)}
       {...props}
     >
       <CardHeader
