@@ -33,10 +33,15 @@ export function getTimezoneDifference(date: Date, visitorTimeZone: string, appTi
 
   const hours = Math.floor(Math.abs(difference) / 60);
   const minutes = Math.abs(difference) % 60;
-  const duration = [
-    hours ? `${hours} ${hours === 1 ? "hour" : "hours"}` : "",
-    minutes ? `${minutes} ${minutes === 1 ? "minute" : "minutes"}` : "",
-  ].filter(Boolean).join(" ");
+
+  let duration: string;
+  if (hours === 0) {
+    duration = `${minutes} ${minutes === 1 ? "minute" : "minutes"}`;
+  } else if (minutes === 0) {
+    duration = `${hours} ${hours === 1 ? "hour" : "hours"}`;
+  } else {
+    duration = `${hours}:${minutes.toString().padStart(2, "0")} hours`;
+  }
 
   return `You are ${duration} ${difference > 0 ? "ahead" : "behind"}`;
 }

@@ -27,11 +27,16 @@ export default function ClockWidget() {
   const timeZone = CONFIGS.app.timezone;
   const difference = now
     ? getTimezoneDifference(now, Intl.DateTimeFormat().resolvedOptions().timeZone, timeZone)
-    // ? getTimezoneDifference(now, 'Asia/Tehran', timeZone)
     : null;
 
   return (
-    <WidgetCard title="My Time" className="my-time">
+    <WidgetCard
+      title="My Time"
+      className="my-time"
+      action={
+        <div className="text-ghost">{timeZone.split("/")[1]}</div>
+      }
+    >
       <div className="flex flex-col items-center gap-3 py-2">
         {now ? (
           <Clock
@@ -47,7 +52,7 @@ export default function ClockWidget() {
         ) : (
           <div className="size-40" aria-label="Loading clock" />
         )}
-        {difference && <Badge variant="secondary" className="h-auto whitespace-normal text-center">{difference}</Badge>}
+        {difference && <Badge variant="secondary" className="text-center font-light">{difference}</Badge>}
       </div>
     </WidgetCard>
   );
