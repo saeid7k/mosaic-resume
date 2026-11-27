@@ -59,7 +59,9 @@ export default function Page() {
         {
           id: "clock",
           order: { one: 11, two: 11, three: 8 },
-          content: <ClockWidget />,
+          content: <div className="grid grid-cols-2 gap-4">
+            <ClockWidget />
+          </div> 
         },
         {
           id: "certificates",
