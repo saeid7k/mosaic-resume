@@ -1,11 +1,11 @@
 import colors from "@/theme/colors";
 import { Badge } from "../ui/badge";
 
-type Props = {
+export type StatusBadgeProps = {
   status: 'open' | 'busy' | 'offline';
 }
 
-function StatusBadge({ status }: Props) {
+function StatusBadge({ status }: StatusBadgeProps) {
 
   const colorClasses = {
     open: "bg-green-500/10",
