@@ -16,7 +16,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The page reloads automatically as you edit files under [src/](/var/www/mosaic-resume/src).
+Open [http://localhost:3000](http://localhost:3000). The page reloads automatically as you edit files under [src/](src/).
 
 ## Running locally with Docker (hot reload)
 
@@ -26,29 +26,19 @@ Starts `next dev` inside a container, with your source code mounted so edits on 
 docker compose up dev --build
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Use `--build` the first time or whenever `package.json`/`package-lock.json` or the [Dockerfile](/var/www/mosaic-resume/Dockerfile) change; otherwise `docker compose up dev` is enough.
+Open [http://localhost:3000](http://localhost:3000). Use `--build` the first time or whenever `package.json`/`package-lock.json` or the [Dockerfile](Dockerfile) change; otherwise `docker compose up dev` is enough.
 
 Stop with `Ctrl+C`, or run `docker compose down` to stop and remove the container.
 
-## Production
+## Run the production image locally
 
-### Build and run without Docker
-
-```bash
-npm install
-npm run build
-npm run start
-```
-
-### Build and run with Docker
-
-Builds the optimized production image (standalone output) and starts it:
+The local Compose configuration can also build and run the standalone production image on port 3000 after creating the local env files:
 
 ```bash
 docker compose up app --build
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Stop with `Ctrl+C`, or run `docker compose down` to stop and remove the container.
+Stop with `Ctrl+C`, or run `docker compose down`.
 
 ## Customizing Widgets
 ### Ordering widgets

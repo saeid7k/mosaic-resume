@@ -1,0 +1,20 @@
+services:
+  app:
+    image: "ghcr.io/saeid7k/mosaic-resume/mosaic-resume:${IMAGE_TAG:?IMAGE_TAG must be set}"
+    env_file:
+      - .env
+      - .env.local
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.mosaic-resume.rule=Host(`${APP_DOMAIN:?APP_DOMAIN must be set}`)"
+      - "traefik.http.routers.mosaic-resume.entrypoints=websecure"
+      - "traefik.http.routers.mosaic-resume.tls.certresolver=le"
+      - "traefik.http.services.mosaic-resume.loadbalancer.server.port=3000"
+    restart: unless-stopped
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true
