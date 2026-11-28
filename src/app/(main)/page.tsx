@@ -9,6 +9,7 @@ import ProjectsWidget from "@/components/widgets/ProjectsWidget";
 import ResumeWidget from "@/components/widgets/ResumeWidget";
 import ServicesWidget from "@/components/widgets/ServicesWidget";
 import SkillsWidget from "@/components/widgets/SkillsWidget";
+import StatusWidget from "@/components/widgets/StatusWidget";
 import TextWidget from "@/components/widgets/TextWidget";
 import RESUME from "@/constants/resume";
 
@@ -61,6 +62,7 @@ export default function Page() {
           order: { one: 9, two: 11, three: 3 },
           content: <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <ClockWidget />
+            <StatusWidget />
           </div> 
         },
         {
