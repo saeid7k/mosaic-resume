@@ -10,7 +10,7 @@ function ExperienceWidget() {
     <WidgetCard
       title="Experience"
       expandable
-      collapsedHeight={250}
+      collapsedHeight={290}
     >
       <Timeline defaultValue={100} className="w-full max-w-md">
         {RESUME.experience.map((item, index) => (
