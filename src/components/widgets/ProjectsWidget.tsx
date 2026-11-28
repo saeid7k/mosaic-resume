@@ -41,7 +41,7 @@ function ProjectsWidget() {
       title="Projects"
       ref={wrapperRef}
       expandable
-      collapsedHeight={320}
+      collapsedHeight={374}
     >
       <div className="flex flex-col gap-3">
         {RESUME.projects.map((project, index) => (

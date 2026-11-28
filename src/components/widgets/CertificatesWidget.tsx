@@ -10,7 +10,7 @@ function CertificatesWidget() {
     <WidgetCard
       title="Certificates"
       expandable
-      collapsedHeight={170}
+      collapsedHeight={130}
     >
       <div className="flex flex-col gap-3">
         {RESUME.certificates.map((certificate, index) => (
