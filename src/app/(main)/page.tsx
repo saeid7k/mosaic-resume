@@ -15,7 +15,7 @@ import RESUME from "@/constants/resume";
 export default function Page() {
   return (
     <ResponsiveWidgetGrid
-      widgets={[
+      blocks={[
         {
           id: "about",
           order: { one: 1, two: 1, three: 1 },
@@ -53,13 +53,13 @@ export default function Page() {
         },
         {
           id: "contact",
-          order: { one: 9, two: 9, three: 10 },
+          order: { one: 10, two: 9, three: 10 },
           content: <ContactWidget />,
         },
         {
           id: "clock",
-          order: { one: 11, two: 11, three: 3 },
-          content: <div className="grid grid-cols-2 gap-5">
+          order: { one: 9, two: 11, three: 3 },
+          content: <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <ClockWidget />
           </div> 
         },
@@ -70,7 +70,7 @@ export default function Page() {
         },
         {
           id: "connect",
-          order: { one: 10, two: null, three: null },
+          order: { one: 11, two: null, three: null },
           content: <ConnectWidget />,
         },
       ]}

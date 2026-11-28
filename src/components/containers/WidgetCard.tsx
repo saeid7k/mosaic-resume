@@ -35,11 +35,11 @@ function WidgetCard({
   return (
     <Card
       size="sm"
-      className={cn("rounded-md", className)}
+      className={cn("rounded-md pt-2", className)}
       {...props}
     >
       <CardHeader
-        className="border-b !pb-1 items-center"
+        className="flex flex-wrap border-b !pb-1 items-center justify-between"
       >
         <CardTitle>
           {title}
@@ -62,7 +62,7 @@ function WidgetCard({
       </CardHeader>
       <CardContent
         className={cn(
-          "font-light whitespace-pre-wrap",
+          "font-light whitespace-pre-wrap h-full",
           expandable ? 'overflow-auto no-scrollbar scroll-fade' : ''
         )}
         style={{
@@ -74,7 +74,9 @@ function WidgetCard({
           transition: 'max-height 0.5s ease'
         }}
       >
-        <div ref={innerRef}>{children}</div>
+        <div ref={innerRef}
+          className="h-full"
+        >{children}</div>
       </CardContent>
     </Card>
   )

@@ -4,7 +4,7 @@ import { useSyncExternalStore, type ReactNode } from "react";
 
 type Layout = "one" | "two" | "three";
 
-type Widget = {
+type BlockType = {
   id: string;
   order: Record<Layout, number | null>;
   content: ReactNode;
@@ -28,20 +28,20 @@ function getServerLayout(): Layout {
   return "three";
 }
 
-export default function ResponsiveWidgetGrid({ widgets }: { widgets: Widget[] }) {
+export default function ResponsiveWidgetGrid({ blocks }: { blocks: BlockType[] }) {
   const layout = useSyncExternalStore(subscribe, getLayout, getServerLayout);
   const currentLayout = layout ?? "one";
   const columnCount = currentLayout === "three" ? 3 : currentLayout === "two" ? 2 : 1;
-  const columns: Widget[][] = Array.from({ length: columnCount }, () => []);
-  const orderedWidgets = widgets
-    .flatMap((widget) => {
-      const order = widget.order[currentLayout];
-      return order === null ? [] : [{ widget, order }];
+  const columns: BlockType[][] = Array.from({ length: columnCount }, () => []);
+  const orderedWidgets = blocks
+    .flatMap((block) => {
+      const order = block.order[currentLayout];
+      return order === null ? [] : [{ block, order }];
     })
     .sort((a, b) => a.order - b.order);
 
-  orderedWidgets.forEach(({ widget }, index) => {
-    columns[index % columnCount].push(widget);
+  orderedWidgets.forEach(({ block }, index) => {
+    columns[index % columnCount].push(block);
   });
 
   return (
