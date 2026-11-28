@@ -40,12 +40,12 @@ export default function ClockWidget() {
   return (
     <WidgetCard
       title="My Time"
-      className="my-time"
+      className="my-time min-w-[116px]"
       action={
         <div className="text-ghost">{timeZone.split("/")[1]}</div>
       }
     >
-      <div className="flex flex-col items-center gap-3 py-2">
+      <div className="flex flex-col items-center gap-3">
         {now ? (
           <div className="relative size-[100px]">
             <Clock
@@ -66,9 +66,9 @@ export default function ClockWidget() {
             )}
           </div>
         ) : (
-          <div className="size-40" aria-label="Loading clock" />
+          <div className="size-[100px]" aria-label="Loading clock" />
         )}
-        {difference && <Badge variant="secondary" className="text-center font-light">{difference}</Badge>}
+        {difference && <div className="text-center text-ghost">{difference}</div>}
       </div>
     </WidgetCard>
   );
