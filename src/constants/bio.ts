@@ -16,7 +16,8 @@ const BIO = {
   "messaging": {
     "whatsapp": "saeid7k",
     "telegram": "saeid7k"
-  }
+  },
+  "appointment_url": "https://calendar.app.google/kwZpDJjvWiWkBcSr9"
 };
 
 export default BIO;

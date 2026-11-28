@@ -212,7 +212,11 @@ const RESUME = {
       url: 'https://www.linkedin.com/company/s-a-p-c-o',
       logo: sapcoLogo
     }
-  ]
+  ],
+  status: {
+    mode: 'open',
+    message: 'Available for full-time Developer roles and custom web/AI projects',
+  }
 };
 
 export default RESUME;
