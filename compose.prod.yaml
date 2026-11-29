@@ -1,6 +1,6 @@
 services:
   app:
-    image: "ghcr.io/saeid7k/mosaic-resume/mosaic-resume:${IMAGE_TAG:?IMAGE_TAG must be set}"
+    image: "ghcr.io/saeid7k/mosaic-resume/mosaic-resume:latest"
     env_file:
       - .env
       - .env.local

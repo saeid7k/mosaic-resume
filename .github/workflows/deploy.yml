@@ -38,7 +38,9 @@ jobs:
           context: .
           target: runner
           push: true
-          tags: ghcr.io/saeid7k/mosaic-resume/mosaic-resume:${{ github.sha }}
+          tags: |
+            ghcr.io/saeid7k/mosaic-resume/mosaic-resume:${{ github.sha }}
+            ghcr.io/saeid7k/mosaic-resume/mosaic-resume:latest
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -79,9 +81,6 @@ jobs:
           case "$PROD_PORT" in
             *[!0-9]*|'') echo "PROD_PORT must be numeric" >&2; exit 1 ;;
           esac
-          case "$GITHUB_SHA" in
-            *[!0-9a-f]*|'') echo "Invalid image tag" >&2; exit 1 ;;
-          esac
           host="$PROD_USER@$PROD_HOST"
           ssh -i "$HOME/.ssh/deploy_key" -o IdentitiesOnly=yes -o BatchMode=yes -p "$PROD_PORT" "$host" \
             'umask 077; mkdir -p /var/www/mosaic-resume/.docker; chmod 700 /var/www/mosaic-resume/.docker; if [ ! -e /var/www/mosaic-resume/.env.local ]; then : > /var/www/mosaic-resume/.env.local; fi; chmod 600 /var/www/mosaic-resume/.env.local'
@@ -90,16 +89,14 @@ jobs:
           printf '%s' "$GH_TOKEN" | ssh -i "$HOME/.ssh/deploy_key" -o IdentitiesOnly=yes -o BatchMode=yes -p "$PROD_PORT" "$host" \
             "docker --config /var/www/mosaic-resume/.docker login ghcr.io --username '$GITHUB_ACTOR' --password-stdin"
           trap 'ssh -i "$HOME/.ssh/deploy_key" -o IdentitiesOnly=yes -o BatchMode=yes -p "$PROD_PORT" "$host" "docker --config /var/www/mosaic-resume/.docker logout ghcr.io" || echo "Warning: GHCR logout failed" >&2' EXIT
-          ssh -i "$HOME/.ssh/deploy_key" -o IdentitiesOnly=yes -o BatchMode=yes -p "$PROD_PORT" "$host" "bash -s -- '$GITHUB_SHA'" <<'DEPLOY'
+          ssh -i "$HOME/.ssh/deploy_key" -o IdentitiesOnly=yes -o BatchMode=yes -p "$PROD_PORT" "$host" "bash -s" <<'DEPLOY'
           set -eu
           cd /var/www/mosaic-resume
           cp .env.example .env
-          printf '\nIMAGE_TAG=%s\n' "$1" >> .env
           chmod 600 .env .env.local
           if [ ! -s .env.local ]; then
             echo "::warning::.env.local is empty; copy the production secrets to the server and recreate the container."
           fi
-          export IMAGE_TAG="$1"
           export DOCKER_CONFIG=/var/www/mosaic-resume/.docker
           docker compose -f compose.prod.yaml pull
           docker compose -f compose.prod.yaml up -d --no-build
