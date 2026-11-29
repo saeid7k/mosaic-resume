@@ -32,7 +32,7 @@ function ResumeWidget() {
       toast.add({ title: "Resume sent to your email", type: "success" });
       setEmail("");
     },
-    onError: (err: any) => {
+    onError: (err: { response?: { data?: { error?: string } } }) => {
       toast.add({
         title: err?.response?.data?.error || "Failed to send email",
         type: "error",

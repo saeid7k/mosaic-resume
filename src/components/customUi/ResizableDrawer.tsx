@@ -19,7 +19,7 @@ import { cn } from "cn";
 
 type ResizableDrawerProps = {
   trigger: ReactElement;
-  title: string;
+  title: string | ReactNode;
   description?: string;
   children: ReactNode;
   minWidth?: number;
