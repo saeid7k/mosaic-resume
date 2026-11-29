@@ -67,8 +67,8 @@ function ResumeDrawer({ trigger }: ResumeDrawerProps) {
   return (
     <ResizableDrawer
       trigger={trigger}
-      title={<FlexBox  justify="between" className="pe-7">
-        <div>Resume</div>
+      title={<span className="flex justify-between items-center gap-1 flex-wrap pe-7">
+        <span>Resume</span>
         <Button
           variant="secondary"
           size={"sm"}
@@ -76,7 +76,7 @@ function ResumeDrawer({ trigger }: ResumeDrawerProps) {
         >
           Open in new tab
         </Button>
-      </FlexBox>}
+      </span>}
       description="Resume Preview"
     >
       <ResumePreview />
