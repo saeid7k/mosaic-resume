@@ -1,11 +1,24 @@
 "use client";
 
+import { useWindow } from "@/hooks/useWindow";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
+import dynamic from "next/dynamic";
 import type { ReactElement } from "react";
+import FlexBox from "../containers/FlexBox";
 import Empty from "../customUi/Empty";
 import ResizableDrawer from "../customUi/ResizableDrawer";
+import { Button } from "../ui/button";
 import { Spinner } from "../ui/spinner";
+
+const MobileResumePreview = dynamic(() => import("../customUi/PdfPreview"), {
+  ssr: false,
+  loading: () => (
+    <div className="flex flex-1 items-center justify-center">
+      <Spinner className="size-10" />
+    </div>
+  ),
+});
 
 async function fetchResumeUrl() {
   const { data } = await axios.get<Blob>("/api/resume", {
@@ -15,6 +28,9 @@ async function fetchResumeUrl() {
 }
 
 function ResumePreview() {
+  
+  const { isMobile } = useWindow();
+
   const getResumeQuery = useQuery({
     queryKey: ["resume"],
     queryFn: fetchResumeUrl,
@@ -36,7 +52,11 @@ function ResumePreview() {
     );
   }
 
-  return <iframe src={getResumeQuery.data} title="Resume" className="h-full w-full flex-1 border-0" />;
+  return isMobile ? (
+    <MobileResumePreview url={getResumeQuery.data} />
+  ) : (
+    <iframe src={getResumeQuery.data} title="Resume" className="h-full w-full flex-1 border-0" />
+  );
 }
 
 type ResumeDrawerProps = {
@@ -47,7 +67,16 @@ function ResumeDrawer({ trigger }: ResumeDrawerProps) {
   return (
     <ResizableDrawer
       trigger={trigger}
-      title="Resume"
+      title={<FlexBox  justify="between" className="pe-7">
+        <div>Resume</div>
+        <Button
+          variant="secondary"
+          size={"sm"}
+          onClick={() => window.open('/api/resume?inline=1', "_blank")}
+        >
+          Open in new tab
+        </Button>
+      </FlexBox>}
       description="Resume Preview"
     >
       <ResumePreview />
