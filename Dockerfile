@@ -18,7 +18,7 @@ CMD ["npm", "run", "dev"]
 FROM base AS builder
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-RUN npm run build
+RUN cp .env.example .env && npm run build && rm .env
 
 FROM base AS runner
 ENV NODE_ENV=production

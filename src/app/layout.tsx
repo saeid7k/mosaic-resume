@@ -5,6 +5,7 @@ import CONFIGS from "@/constants/configs";
 import BIO from "@/constants/bio";
 import { AntdConfigProvider, NextThemeProvider, QueryProvider } from "./providers";
 import { Toaster } from "@/components/ui/toast";
+import { GoogleTagManager } from "@next/third-parties/google";
 
 const geistSans = localFont({
   src: "./assets/fonts/Geist-Variable.woff2",
@@ -29,6 +30,8 @@ if (typeof window === 'undefined') {
   Date.now = () => 1700000000000;
 }
 
+const googleTagManagerId = process.env.NEXT_PUBLIC_GOOGLE_TAG ?? null;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
@@ -37,6 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        {googleTagManagerId && process.env.NODE_ENV === "production" && <GoogleTagManager gtmId={googleTagManagerId} />}
         <QueryProvider>
           <NextThemeProvider>
             <AntdConfigProvider>
