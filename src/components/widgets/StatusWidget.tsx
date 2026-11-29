@@ -19,7 +19,7 @@ function StatusWidget() {
         <a
           className={cn(
             buttonVariants({ variant: "secondary", size: "sm" }),
-            'min-h-max'
+            'min-h-max py-2'
           )}
           href={BIO.appointment_url}
           target="_blank"
