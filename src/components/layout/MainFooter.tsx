@@ -4,19 +4,13 @@ import BIO from "@/constants/bio";
 import CONFIGS from "@/constants/configs";
 import IMAGES from "@/constants/images";
 import { cn } from "cn";
-import { io } from "next/cache";
 import Image from "next/image";
-import { Suspense, useState } from "react";
+import { useState, type ReactNode } from "react";
 import AnimatedContainer from "../containers/AnimatedContainer";
 import FlexBox from "../containers/FlexBox";
 import { buttonVariants } from "../ui/button";
 
-const currentYear = async () => {
-  await io();
-  return new Date().getFullYear();
-}
-
-function MainFooter() {
+function MainFooter({ year }: { year: ReactNode }) {
 
   const [githubHovered, setGithubHovered] = useState(false);
 
@@ -26,7 +20,7 @@ function MainFooter() {
         justify="between"
         className="page-section flex-col lg:flex-row font-light"
       >
-        <div>&copy; <Suspense fallback={'2026'}>{currentYear()}</Suspense> {BIO.formalName}. All rights reserved.</div>
+        <div>&copy; {year} {BIO.formalName}. All rights reserved.</div>
         <FlexBox gap={0}>
           <FlexBox>
             <span>View</span>
