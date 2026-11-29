@@ -1,9 +1,8 @@
 "use client";
 
-import colors from '@/theme/colors';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ConfigProvider } from 'antd';
-import { ThemeProvider as NextThemes, useTheme } from 'next-themes'
+import { ThemeProvider as NextThemes } from 'next-themes'
 import { ReactNode, useState } from 'react'
 
 export function NextThemeProvider({ children }: { children: ReactNode }) {
@@ -20,13 +19,12 @@ export function QueryProvider({ children }: { children: ReactNode }) {
 }
 
 export function AntdConfigProvider({ children }: { children: ReactNode }) {
-  const { theme } = useTheme()
-  
+  // Zero-runtime mode uses the prebuilt antd.css instead of generating styles (and reading the clock) while rendering.
+  // The key must match the scope that antd.css was built with.
   return <ConfigProvider
     theme={{
-      token: {
-        colorSplit: theme === 'dark' ? colors.stone[700] : colors.stone[300]
-      },
+      zeroRuntime: true,
+      cssVar: { key: 'css-var-_R_0_' },
     }}
   >
     {children}

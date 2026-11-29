@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import "antd/dist/antd.css";
 import "./globals.css";
 import CONFIGS from "@/constants/configs";
 import BIO from "@/constants/bio";
@@ -23,12 +24,6 @@ export const metadata: Metadata = {
   title: `${BIO.fullname} | ${BIO.title}`,
   description: CONFIGS.app.description,
 };
-
-// Fix Next.js static prerender validation for dynamic date evaluations
-if (typeof window === 'undefined') {
-  const originalNow = Date.now;
-  Date.now = () => 1700000000000;
-}
 
 const googleTagManagerId = process.env.NEXT_PUBLIC_GOOGLE_TAG ?? null;
 

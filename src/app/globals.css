@@ -132,6 +132,15 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+/* antd runs in zero-runtime mode, so its theme tokens are overridden here instead of in ConfigProvider */
+html .css-var-_R_0_ {
+  --ant-color-split: theme('colors.stone.300');
+}
+
+html.dark .css-var-_R_0_ {
+  --ant-color-split: theme('colors.stone.700');
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
