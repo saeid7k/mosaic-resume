@@ -7,12 +7,12 @@ import { Divider, Image } from "antd";
 import { cn } from "cn";
 import { PackageOpen } from "lucide-react";
 import { useTheme } from "next-themes";
+import NextImage from "next/image";
 import Link from "next/link";
-import { Fragment } from "react";
+import { Fragment, Suspense } from "react";
 import WidgetCard from "../containers/WidgetCard";
 import Chips from "../customUi/Chips";
 import StyledLink from "../customUi/StyledLink";
-import NextImage from "next/image";
 
 function ProjectsWidget() {
 
@@ -53,16 +53,18 @@ function ProjectsWidget() {
                 )}
               >
                 {project.cover ? (
-                  <Image
-                    src={project.cover?.src}
-                    alt={project.name}
-                    width={100}
-                    height={80}
-                    className="border rounded object-cover"
-                    classNames={{
-                      cover: 'rounded'
-                    }}
-                  />
+                  <Suspense fallback={<div className="w-25 h-20 border rounded" />}>
+                    <Image
+                      src={project.cover?.src}
+                      alt={project.name}
+                      width={100}
+                      height={80}
+                      className="border rounded object-cover"
+                      classNames={{
+                        cover: 'rounded'
+                      }}
+                    />
+                  </Suspense>
                 ) : (
                   <div className="flex items-center justify-center w-25 h-25 border rounded">
                     <PackageOpen size={50} strokeWidth={1} className="text-muted" />
@@ -89,7 +91,11 @@ function ProjectsWidget() {
                 )}
               </div>
             </div>
-            {index < RESUME.projects.length - 1 && <Divider variant="dashed" style={{ margin: '0' }} />}
+            {index < RESUME.projects.length - 1 && 
+              <Suspense fallback={<div className="w-full border-t border-dashed" />}>
+                <Divider variant="dashed" style={{ margin: '0' }} />
+              </Suspense>
+            }
           </Fragment>
         ))}
       </div>
