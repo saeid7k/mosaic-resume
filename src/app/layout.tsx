@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import "antd/dist/antd.css";
 import "./globals.css";
 import CONFIGS from "@/constants/configs";
 import BIO from "@/constants/bio";
