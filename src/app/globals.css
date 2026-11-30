@@ -1,6 +1,9 @@
+@layer theme, base, antd, components, utilities;
+
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "antd/dist/antd.css" layer(antd);
 
 /* Tailwind Safe list for text colors */
 @source inline("text-{blue,red,green,yellow,purple,gray}-{50,100,200,300,400,500,600,700,800,900,950}");
@@ -130,15 +133,6 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
-}
-
-/* antd runs in zero-runtime mode, so its theme tokens are overridden here instead of in ConfigProvider */
-html .css-var-_R_0_ {
-  --ant-color-split: theme('colors.stone.300');
-}
-
-html.dark .css-var-_R_0_ {
-  --ant-color-split: theme('colors.stone.700');
 }
 
 @layer base {
