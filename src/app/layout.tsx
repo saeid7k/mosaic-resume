@@ -1,11 +1,12 @@
+import ConditionalGoogleTagManager from "@/components/analytics/ConditionalGoogleTagManager";
+import { Toaster } from "@/components/ui/toast";
+import BIO from "@/constants/bio";
+import CONFIGS from "@/constants/configs";
+import { APP_URL } from "@/lib/app";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import CONFIGS from "@/constants/configs";
-import BIO from "@/constants/bio";
 import { AntdConfigProvider, NextThemeProvider, QueryProvider } from "./providers";
-import { Toaster } from "@/components/ui/toast";
-import { GoogleTagManager } from "@next/third-parties/google";
 
 const geistSans = localFont({
   src: "./assets/fonts/Geist-Variable.woff2",
@@ -20,6 +21,17 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(APP_URL),
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
+  openGraph: {
+    type: "website",
+    title: `${BIO.fullname} | ${BIO.title}`,
+    description: CONFIGS.app.description,
+    url: "/",
+    images: [{ url: "/avatar-512.png", width: 512, height: 512, alt: BIO.fullname }],
+  },
+  twitter: { card: "summary" },
   title: `${BIO.fullname} | ${BIO.title}`,
   description: CONFIGS.app.description,
 };
