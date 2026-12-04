@@ -1,11 +1,12 @@
+import ConditionalGoogleTagManager from "@/components/analytics/ConditionalGoogleTagManager";
+import { Toaster } from "@/components/ui/toast";
+import BIO from "@/constants/bio";
+import CONFIGS from "@/constants/configs";
+import { APP_URL } from "@/lib/app";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import CONFIGS from "@/constants/configs";
-import BIO from "@/constants/bio";
 import { AntdConfigProvider, NextThemeProvider, QueryProvider } from "./providers";
-import { Toaster } from "@/components/ui/toast";
-import { GoogleTagManager } from "@next/third-parties/google";
 
 const geistSans = localFont({
   src: "./assets/fonts/Geist-Variable.woff2",
@@ -20,11 +21,20 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(APP_URL),
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
+  openGraph: {
+    type: "website",
+    title: `${BIO.fullname} | ${BIO.title}`,
+    description: CONFIGS.app.description,
+    url: "/",
+    images: [{ url: "/avatar-512.png", width: 512, height: 512, alt: BIO.fullname }],
+  },
+  twitter: { card: "summary" },
   title: `${BIO.fullname} | ${BIO.title}`,
   description: CONFIGS.app.description,
 };
-
-const googleTagManagerId = process.env.NEXT_PUBLIC_GOOGLE_TAG ?? null;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -34,7 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        {googleTagManagerId && process.env.NODE_ENV === "production" && <GoogleTagManager gtmId={googleTagManagerId} />}
+        <ConditionalGoogleTagManager />
         <QueryProvider>
           <NextThemeProvider>
             <AntdConfigProvider>

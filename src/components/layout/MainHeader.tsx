@@ -7,6 +7,7 @@ import FlexBox from "../containers/FlexBox";
 import ShowResponsive from "../containers/ShowResponsive";
 import ProfileStack from "../profile/ProfileStack";
 import SocialLinks from "../profile/SocialLinks";
+import Link from "next/link";
 
 function MainHeader() {
 
@@ -23,7 +24,9 @@ function MainHeader() {
         gap={2}
         className="page-section"
       >
-        <ProfileStack />
+        <Link href="/">
+          <ProfileStack />
+        </Link>
         <FlexBox>
           <ShowResponsive size="sm">
             <SocialLinks bordered className="h-8" />
