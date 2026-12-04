@@ -24,8 +24,6 @@ export const metadata: Metadata = {
   description: CONFIGS.app.description,
 };
 
-const googleTagManagerId = process.env.NEXT_PUBLIC_GOOGLE_TAG ?? null;
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
@@ -34,7 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        {googleTagManagerId && process.env.NODE_ENV === "production" && <GoogleTagManager gtmId={googleTagManagerId} />}
+        <ConditionalGoogleTagManager />
         <QueryProvider>
           <NextThemeProvider>
             <AntdConfigProvider>
