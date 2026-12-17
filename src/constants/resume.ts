@@ -92,8 +92,8 @@ const RESUME = {
     {
       name: 'ArtConsole',
       cover: artconsoleCover,
-      title: 'AI-Native Gallery Management Software',
-      description: 'AI-powered and built for scale, ArtConsole is an advanced multi-tenant platform that transforms how artists and galleries manage their business. It instantly generates professional art statements and realistic virtual room mockups to help collectors visualize pieces in their space. As a complete digital hub, it effortlessly handles inventory, CRM, and automated invoicing, eliminating tedious admin work so creators can focus entirely on their art.',
+      title: 'AI-Powered Gallery Management Software',
+      description: 'AI-Powered and built for scale, ArtConsole is an advanced multi-tenant platform that transforms how artists and galleries manage their business. It instantly generates professional art statements and realistic virtual room mockups to help collectors visualize pieces in their space. As a complete digital hub, it effortlessly handles inventory, CRM, and automated invoicing, eliminating tedious admin work so creators can focus entirely on their art.',
       url: 'https://artconsole.io',
       github: 'https://github.com/saeid7k/artconsole',
       tech: [
