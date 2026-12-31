@@ -117,7 +117,7 @@ function ResumeWidget() {
                   className="bg-light w-auto flex-1"
                 />
                 <Button type="submit" variant="default" disabled={isSending || !isEmailValid}>
-                  {isSending ? <Spinner /> : "Send"}
+                  {isSending ? <Spinner /> : "Receive"}
                 </Button>
               </FlexBox>
             </form>
